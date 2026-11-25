@@ -1,0 +1,11 @@
+{
+  "windows_days": [90, 60, 180],
+  "sizes": [20, 50, 100, 250, 500, 1000],
+  "bins": 12,
+  "quorum_basis_points": [2000, 1000, 3000],
+  "base_repeats": 100,
+  "max_repeats": 2000,
+  "quorum_mcse_target": 0.02,
+  "seed": 20251125,
+  "l2_penalty": 1.0
+}
