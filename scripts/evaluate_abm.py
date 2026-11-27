@@ -10,6 +10,21 @@ import pandas as pd
 from dao_abm.artifacts import verify_run
 
 
+def paired_sd_contrast(low, high):
+    """SD difference with paired delete-one jackknife Monte Carlo error."""
+    low, high = np.asarray(low), np.asarray(high)
+    if len(low) != len(high) or len(low) < 3:
+        raise ValueError('At least three paired repetitions are required')
+    def leave_one_sd(values):
+        count = len(values) - 1
+        sums = values.sum() - values
+        squares = (values ** 2).sum() - values ** 2
+        return np.sqrt(np.maximum(0, (squares - sums ** 2 / count) / (count - 1)))
+    estimates = leave_one_sd(high) - leave_one_sd(low)
+    se = np.sqrt((len(low) - 1) / len(low) * np.sum((estimates - estimates.mean()) ** 2))
+    return float(high.std(ddof=1) - low.std(ddof=1)), float(se)
+
+
 def evaluate(run, out):
     manifest = verify_run(run)
     frames = []
@@ -42,6 +57,11 @@ def evaluate(run, out):
                               'difference': float(diff.mean()), 'mcse_difference': se,
                               'mc_ci_low': float(diff.mean() - 1.96 * se),
                               'mc_ci_high': float(diff.mean() + 1.96 * se)})
+        difference, se = paired_sd_contrast(pair.turnout_low.to_numpy(), pair.turnout_high.to_numpy())
+        contrasts.append({'design_id': design, 'model': model, 'threshold_bp': bp,
+                          'metric': 'turnout_sd', 'n_low': n_low, 'n_high': n_high,
+                          'difference': difference, 'mcse_difference': se,
+                          'mc_ci_low': difference - 1.96 * se, 'mc_ci_high': difference + 1.96 * se})
     pd.DataFrame(contrasts).to_csv(out / 'size_contrasts.csv', index=False)
     common = pd.read_csv(run / 'common_test.csv')
     common.groupby(['design_id', 'model']).agg(proposals=('proposal_id', 'size'), mae=('absolute_error', 'mean')).reset_index().to_csv(out / 'common_test_metrics.csv', index=False)

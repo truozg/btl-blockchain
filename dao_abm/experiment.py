@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .model import Proposal, calibrate, quorum_count, temporal_split, simulate_path
+from .model import Proposal, calibrate, quorum_count, temporal_split, temporal_cutoffs, simulate_path
 
 
 def select_model(scores):
@@ -150,8 +150,7 @@ def run_experiments(processed, config, out, source):
     primary_window = config['windows_days'][0]
     primary_bins = config['bins']
     primary = list(load_proposals(processed, primary_window, primary_bins))
-    initial = temporal_split(primary)
-    cutoffs = (min(p.start for p in initial[1]), min(p.start for p in initial[2]))
+    cutoffs = temporal_cutoffs(primary)
     designs = [(w, primary_bins, 'pairs') for w in config['windows_days']]
     designs += [(primary_window, b, 'pairs') for b in config.get('bins_sensitivity', [])]
     designs += [(primary_window, primary_bins, s) for s in config.get('sampling_sensitivity', [])]

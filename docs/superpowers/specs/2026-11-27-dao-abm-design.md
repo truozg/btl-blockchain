@@ -85,3 +85,10 @@ Nhóm giải thích được bằng một ví dụ 5 tác nhân về H, a(i), x�
 ## Tiêu chí hoàn thành
 
 Có dữ liệu và nguồn kiểm được, mô hình khớp đặc tả, baseline và test độc lập, thí nghiệm N hoàn tất, kết luận có số liệu và phạm vi, bản nộp đồng nhất, demo chạy được. Kết quả không có chiều thay đổi như kỳ vọng vẫn được chấp nhận khi kiểm tra đã đúng.
+
+
+## Điều chỉnh sau rà soát độc lập
+
+Rà soát đã phát hiện 14/37 tiêu đề quảng bá lặp lại trong mẫu Gnosis. Đổi mẫu chính sang ID Snapshot được kho tài liệu ENS chính thức liên kết, giữ Gnosis làm thăm dò. Kỳ đích ENS 2024–2025, lịch sử 2023. Chọn W180 trước fit do W90 có H rỗng. Sau lọc có 39 proposal/13649 phiếu, 27 proposal đích và chia 16/5/6. M1 được validation chọn, MAE test 13,79 điểm phần trăm, baseline 22,53, M0 11,85. Không đổi lựa chọn theo test.
+
+Các lỗi kỹ thuật đã xử lý gồm checksum Git CRLF/LF, kiểm input toàn gói trước báo cáo, xuất báo cáo sang thư mục mới, chênh lệch SD có MCSE, Python 3.12 đúng requirements và mốc chia xác định trước purge. Bản nộp viết không làm slide theo yêu cầu mới.

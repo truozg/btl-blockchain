@@ -1,40 +1,40 @@
 {
-  "primary_design": "w90-b12-pairs",
+  "primary_design": "w180-b12-pairs",
   "primary_test": [
     {
       "stage": "test",
-      "design_id": "w90-b12-pairs",
+      "design_id": "w180-b12-pairs",
       "model": "M0",
-      "proposals": 8,
-      "mae": 0.13513446631896925,
-      "path_mae": 0.08386277442767545,
-      "brier_2000": 0.003031749999999975,
-      "positive_labels_2000": 8.0,
+      "proposals": 6,
+      "mae": 0.11848972499526977,
+      "path_mae": 0.08696218785737979,
+      "brier_2000": 0.0,
+      "positive_labels_2000": 6.0,
       "brier_1000": 0.0,
-      "positive_labels_1000": 8.0,
-      "brier_3000": 0.7857676250000001,
-      "positive_labels_3000": 7.0
+      "positive_labels_1000": 6.0,
+      "brier_3000": 0.026935333333333335,
+      "positive_labels_3000": 6.0
     },
     {
       "stage": "test",
-      "design_id": "w90-b12-pairs",
+      "design_id": "w180-b12-pairs",
       "model": "M1",
-      "proposals": 8,
-      "mae": 0.17076000225842636,
-      "path_mae": 0.10373736024655557,
-      "brier_2000": 0.15153262499999998,
-      "positive_labels_2000": 8.0,
-      "brier_1000": 2.875000000000005e-06,
-      "positive_labels_1000": 8.0,
-      "brier_3000": 0.828678625,
-      "positive_labels_3000": 7.0
+      "proposals": 6,
+      "mae": 0.13790381158572404,
+      "path_mae": 0.09491335039481873,
+      "brier_2000": 0.0,
+      "positive_labels_2000": 6.0,
+      "brier_1000": 0.0,
+      "positive_labels_1000": 6.0,
+      "brier_3000": 0.016758833333333317,
+      "positive_labels_3000": 6.0
     },
     {
       "stage": "test",
-      "design_id": "w90-b12-pairs",
+      "design_id": "w180-b12-pairs",
       "model": "baseline",
-      "proposals": 8,
-      "mae": 0.10720396339770968,
+      "proposals": 6,
+      "mae": 0.22532506043653502,
       "path_mae": "",
       "brier_2000": "",
       "positive_labels_2000": "",
@@ -44,7 +44,7 @@
       "positive_labels_3000": ""
     }
   ],
-  "test_proposals": 8,
+  "test_proposals": 6,
   "bootstrap_performed": false,
   "limitations": [
     "Monte Carlo intervals condition on fitted parameters.",

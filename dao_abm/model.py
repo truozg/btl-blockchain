@@ -16,13 +16,20 @@ class Proposal:
     event_bins: np.ndarray
 
 
+def temporal_cutoffs(proposals):
+    ordered = sorted(proposals, key=lambda p: (p.start, p.identifier))
+    if len(ordered) < 5:
+        raise ValueError('Need at least five evaluable proposals')
+    return ordered[len(ordered) * 3 // 5].start, ordered[len(ordered) * 4 // 5].start
+
+
 def temporal_split(proposals, cutoffs=None):
     """Group tied starts and purge unfinished labels at fit and selection cutoffs."""
     ordered = sorted(proposals, key=lambda p: (p.start, p.identifier))
     n = len(ordered)
     if n < 5:
         raise ValueError("Need at least five evaluable proposals and three distinct time groups")
-    validation_start, test_start = cutoffs or (ordered[n * 3 // 5].start, ordered[n * 4 // 5].start)
+    validation_start, test_start = cutoffs or temporal_cutoffs(ordered)
     train = [p for p in ordered if p.start < validation_start and p.end < validation_start]
     validation = [p for p in ordered if validation_start <= p.start < test_start and p.end < test_start]
     test = [p for p in ordered if p.start >= test_start]

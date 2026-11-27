@@ -1,6 +1,6 @@
 {
   "space_id": "gnosis.eth",
-  "status": "SELECTED_BEFORE_FIT",
+  "status": "SUPERSEDED_AFTER_CONTENT_AUDIT",
   "decision_reason": "Selected before fitting: complete vote counts pass, all 37 target proposals use basic ballots, W90 yields 16/6/8 train/validation/test after seven overlapping labels are purged. Study returning historical addresses; 433 of 2117 target votes are outside W90. Small held-out sample and uneven month coverage are limitations.",
   "public_checks": [
     {
@@ -40,5 +40,7 @@
     "first_vote_history_verified": false,
     "outside_history_votes_w90": 433,
     "reported_target_votes": 2117
-  }
+  },
+  "superseded_by": "docs/ens-data-selection.json",
+  "reason_for_revision": "Repeated promotional title records changed the training/test composition; this all-space run is preserved as exploratory evidence."
 }

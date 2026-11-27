@@ -18,7 +18,7 @@ PROPOSALS = """
 query Proposals($first: Int!, $skip: Int!, $where: ProposalWhere!) {
   proposals(first: $first, skip: $skip, where: $where,
             orderBy: "start", orderDirection: asc) {
-    id title start end created state type choices votes scores scores_state privacy
+    id title author start end created state type choices votes scores scores_state privacy
     space { id }
   }
 }

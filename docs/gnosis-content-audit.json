@@ -1,0 +1,98 @@
+{
+  "classification": "Exact repeated promotional title labels; not an attribution of author intent",
+  "target_records": 37,
+  "target_promotional_title_records": 14,
+  "counts_by_split": {
+    "train": 6,
+    "validation": 2,
+    "test": 0,
+    "purged": 6
+  },
+  "records": [
+    {
+      "id": "0x8d4d518cec246bd88906204192bcfab83c3ed94912e7578bb72c8eb082a4b3c0",
+      "title": "Official NFT (Gift BOX)",
+      "start": 1745494684,
+      "votes_reported": 1
+    },
+    {
+      "id": "0xfdcfcdc4225d5bea3741c861a76837f21ae71aaff1d7a04bd868f43eb89f0d06",
+      "title": "Official NFT (Gift BOX)",
+      "start": 1745494920,
+      "votes_reported": 0
+    },
+    {
+      "id": "0x0ae9d37f779d566acae0a35fa52c1599d78d0027b5ab6737ef9664d3d5b98eda",
+      "title": "Official NFT (Gift BOX)",
+      "start": 1745495065,
+      "votes_reported": 0
+    },
+    {
+      "id": "0x22a93794f44855f51117b61851f611a54fba69091a86ce627fe40c705af894b6",
+      "title": "Official NFT (Gift BOX)",
+      "start": 1745495414,
+      "votes_reported": 1
+    },
+    {
+      "id": "0xef5d22bf016d34a524d65abc2300adfbdf7e0a6be24dca70d576fb20ea513489",
+      "title": "Official NFT (Gift BOX)",
+      "start": 1745496646,
+      "votes_reported": 0
+    },
+    {
+      "id": "0x412572ec29f353accbc6c09919541b3d9998c4bac15fc2e01471fc78a6e3a14d",
+      "title": "Official NFT (Gift BOX)",
+      "start": 1745496894,
+      "votes_reported": 0
+    },
+    {
+      "id": "0xfc069dcdfdba418809021f89560a342f7fbb144fee04dd68d9c666e12f4a047e",
+      "title": "Mystery Box | Gnosis x Snapshot",
+      "start": 1757043588,
+      "votes_reported": 1
+    },
+    {
+      "id": "0xf14a093c733f9eea98501e3d3919d0513be3876f5230af8ca3b44b7b7f4a684e",
+      "title": "Mystery Box | Gnosis x Snapshot",
+      "start": 1757114982,
+      "votes_reported": 1
+    },
+    {
+      "id": "0x2019dced8aec4af99c30143cda55aa86f96402ee01d581b3001f206375aa52ae",
+      "title": "Mystery Box | Gnosis x Snapshot",
+      "start": 1757115797,
+      "votes_reported": 2
+    },
+    {
+      "id": "0x3d4346eb93be42dd5c2afd948ed3e18a15f4d6e25b369f7082410757983b94fb",
+      "title": "Mystery Box | Gnosis x Snapshot",
+      "start": 1757116496,
+      "votes_reported": 1
+    },
+    {
+      "id": "0x55c69847a57e7e74762416d7eb057726206812b669e4e99ac34d762565fa716c",
+      "title": "Mystery Box | Gnosis x Snapshot",
+      "start": 1757116538,
+      "votes_reported": 1
+    },
+    {
+      "id": "0x1022a645473adbfff1d2fdf681ab4d9969d205677a52f0b1a86c17fe405e4753",
+      "title": "Mystery Box | Gnosis x Snapshot",
+      "start": 1757116665,
+      "votes_reported": 2
+    },
+    {
+      "id": "0x598acbe64a1c24617d64bb92bae1a0e36e50c857b01bf1dc2f0d7efa088522e2",
+      "title": "Mystery Box | Gnosis x Snapshot",
+      "start": 1757153170,
+      "votes_reported": 1
+    },
+    {
+      "id": "0x94976b760822e5e99219b316baeb13c7a730705d1d2be75c02ffb67d649a0859",
+      "title": "Mystery Box | Gnosis x Snapshot",
+      "start": 1757153472,
+      "votes_reported": 1
+    }
+  ],
+  "decision": "Preserve this all-space exploratory run. Replace primary governance sample with exact documented ENS IDs, chosen without inspecting ENS forecast scores."
+}

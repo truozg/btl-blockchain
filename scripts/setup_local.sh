@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+python3 -c 'import sys; assert sys.version_info >= (3,12), "This pinned environment requires Python 3.12 or newer"'
 python3 -m venv .venv
 .venv/bin/python -m pip install --disable-pip-version-check --requirement requirements.txt
 if [[ "$(uname -s):$(uname -m)" != Linux:x86_64 ]]; then

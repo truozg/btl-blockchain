@@ -14,6 +14,8 @@ def main():
     parser.add_argument("--review", type=Path, required=True,
                         help="JSON with space_id, decision_reason and public_checks")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument('--history-year', type=int, default=2024)
+    parser.add_argument('--target-year', type=int, default=2025)
     args = parser.parse_args()
     review = json.loads(args.review.read_text())
     if (review.get("space_id") != args.space or not review.get("decision_reason")
@@ -28,7 +30,7 @@ def main():
             raise PilotError("Space ID could not be confirmed")
         proposals = client.pages("proposals", PROPOSALS, {
             "space": args.space, "state": "closed",
-            "start_gte": year_start(2024), "start_lt": year_start(2026),
+            "start_gte": year_start(args.history_year), "start_lt": year_start(2026),
         }, "start")
         if not proposals:
             raise PilotError("No closed proposals found in the selected period")
@@ -47,7 +49,8 @@ def main():
         parser.exit(1, f"{error}\n")
     (args.out / "complete.json").write_text(json.dumps({
         "space": args.space, "proposal_count": len(proposals),
-        "history_lower": year_start(2024), "cohort_upper": year_start(2026),
+        "history_lower": year_start(args.history_year), "cohort_lower": year_start(args.target_year),
+        "cohort_upper": year_start(2026),
         "timestamp_basis": "retained_snapshot_vote_created",
     }, indent=2) + "\n")
 

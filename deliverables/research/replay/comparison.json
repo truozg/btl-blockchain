@@ -1,45 +1,45 @@
 {
-  "model": "M0",
+  "model": "M1",
   "n": 20,
   "seed": 20251125,
   "replicate": 0,
-  "traits_seed": 1057246547,
-  "vote_seed": 1952619629,
+  "traits_seed": 625053652,
+  "vote_seed": 3946563748,
   "path": [
-    0,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5
   ],
   "python_result": [
+    3,
+    2,
     1,
     1,
-    0,
-    0,
     1
   ],
   "solidity_result": [
+    3,
+    2,
     1,
     1,
-    0,
-    0,
     1
   ],
   "match": true,
-  "vote_count": 2,
+  "vote_count": 5,
   "quorum_bp": 2000,
   "choice_basis": "Fixed index modulo 3 scenario; ABM models participation only.",
-  "source_manifest_sha256": "7c4990701d7b340c8ce1c6ce6131d3fab964fc2205ab040e2f11f5dae23ac26b",
+  "source_manifest_sha256": "b6233fd97f5cd3f78eeed1c72e8dce91ade92172200d23e82d43d6cfdf75a336",
   "outputs_sha256": {
-    "ballots.json": "68b9cce87fe18e4ae5683daa390b559d40c50a5a5d6c70fc876b292224920f61",
-    "receipts.json": "19b862f4f3030cae7a78b79b9e81654a6d1d941702c1e5f569c67bcdbdaf1a38"
+    "ballots.json": "7e85cff1625d85f7391603910287cf6332fb71d64be65d0d6b45b182ff20a53c",
+    "receipts.json": "c4380d0b31a3ecf9ecffdbac9e438af1441a7f4d718e543b22eb7b0ce32de23e"
   }
 }

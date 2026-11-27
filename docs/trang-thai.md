@@ -1,5 +1,16 @@
 # Trạng thái và bằng chứng dự án
 
+## Bản nghiên cứu chính sau rà soát dữ liệu
+
+Mẫu chính là các ID Snapshot được kho tài liệu ENS chính thức liên kết, gồm 39 proposal lịch sử/đích và 13649 phiếu có voting power final. Trong 27 proposal đích năm 2024–2025, cấu hình W180 chia 16 train, 5 validation, 6 test. W180 được chốt trước fit vì W90 có năm H rỗng. Lịch sử từ 2023 giúp khởi tạo cohort.
+
+Validation chọn M1. MAE test baseline 22,53, M0 11,85, M1 13,79 điểm phần trăm. M0 tốt hơn M1 trên test nhưng lựa chọn chính giữ theo validation. Kết quả quy mô M1 có trung bình khoảng 24%, SD từ 10,29 xuống 1,43 điểm phần trăm khi tăng N20 lên N1000. Sáu test cùng đạt các ngưỡng nên khả năng đánh giá phân loại còn hạn chế.
+
+Gói hiện hành nằm trong deliverables/research, gồm raw, đối chiếu tài liệu, processed, run, evaluation, audit, figures, replay và benchmark. Lượt ENS replay có 5/20 phiếu, đủ ngưỡng 4, Python/Solidity khớp. Slide được làm riêng đợt sau. Drive, đóng góp thật và diễn tập cần nhóm xác nhận.
+
+Rà soát lượt Gnosis phát hiện 14/37 nhãn tiêu đề quảng bá lặp lại, phân bố khác nhau giữa các tập. Vì vậy lượt đó được giữ trong deliverables/research-gnosis-space-audit và không dùng làm mẫu quản trị chính. Các phần Gnosis dưới đây là nhật ký lịch sử, đã được bản ENS này thay thế.
+
+
 ## Lượt nghiên cứu đã hoàn thành ngày 27/11/2026
 
 Đã chọn GnosisDAO trước khi fit, thu đủ 137 đề xuất và 5.721 bản ghi phiếu trong 2024–2025. Có 37 đề xuất đích năm 2025, 16 train, 6 validation, 8 test và 7 nhãn bị purge do chồng thời gian. Sáu thiết kế, hai mô hình và sáu mức N đã chạy 1000 lần mỗi tổ hợp. Gói kết quả đầy đủ ở [deliverables/research](../deliverables/research/).

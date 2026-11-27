@@ -15,8 +15,13 @@ def package(args):
         shutil.copytree(getattr(args, name), args.out / name)
     if args.anvil:
         shutil.copytree(args.anvil, args.out / 'anvil-current')
+    if args.proposal_review:
+        shutil.copyfile(args.proposal_review, args.out / 'proposal-review.json')
+    if args.source_documents:
+        shutil.make_archive(str(args.out / 'source-documents'), 'zip', args.source_documents)
     manifest = {
-        'purpose': 'Completed GnosisDAO participation study; all data local and inspectable',
+        'purpose': 'Completed DAO participation study; all data local and inspectable',
+        'python_version': sys.version,
         'raw_archive': 'raw.zip',
         'git_head_at_packaging': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
         'source_sha256': {str(p).replace('\\', '/'): hashlib.sha256(p.read_bytes()).hexdigest()
@@ -35,4 +40,6 @@ if __name__ == '__main__':
     for name in ('raw', 'processed', 'run', 'evaluation', 'figures', 'replay', 'audit', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--anvil', type=Path)
+    parser.add_argument('--proposal-review', type=Path)
+    parser.add_argument('--source-documents', type=Path)
     package(parser.parse_args())

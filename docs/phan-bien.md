@@ -1,5 +1,18 @@
 # Demo và câu hỏi phản biện
 
+## Demo ENS hiện hành
+
+1. Chạy `.venv/Scripts/python.exe scripts/demo.py`. Mô hình chính là M1, W180, N20, cùng seed lượt công bố.
+2. Theo dõi xác suất kỳ đầu, F trễ và số người mới. Lượt này có 5 phiếu, đủ ngưỡng 4.
+3. Mở hình abm-variation và abm-thresholds của deliverables/research. Giải thích trung bình quanh 24%, SD giảm và ngưỡng 20%/30% thay đổi khác nhau.
+4. Mở metrics.csv. Nói rõ M1 được chọn ở validation, M0 tốt hơn trên test, cả hai có MAE thấp hơn baseline trong sáu test hiện có.
+5. Chạy replay theo README hoặc đọc comparison.json cùng receipt. Yes/no là kịch bản riêng, ABM sinh sự tham gia.
+
+Giải thích lựa chọn dữ liệu bằng proposal-review.json và source-documents.zip. Quy tắc là ID Snapshot được tài liệu ENS chính thức liên kết, không tự gọi bản ghi không có liên kết là spam. W90 có H rỗng nên chọn W180 trước fit, giữ W90/60 làm độ nhạy. N train 150–1392, N20/50/100 là ngoại suy. Timestamp vẫn là phiếu còn lưu.
+
+Các hướng dẫn Gnosis dưới đây thuộc lượt thăm dò cũ và đã được demo ENS này thay thế. Nhóm cần tự diễn tập và đo thời lượng.
+
+
 ## Demo hiện hành của lượt nghiên cứu ngày 27/11/2026
 
 1. Mở tài liệu giải thích và tự tính H, a(i) với ví dụ năm tác nhân.

@@ -1,64 +1,66 @@
 {
-  "proposal_total_history_and_target": 137,
-  "target_proposals": 37,
-  "valid_vote_rows_history_and_target": 5721,
+  "proposal_total_history_and_target": 39,
+  "target_proposals": 27,
+  "valid_vote_rows_history_and_target": 13649,
   "type_counts": {
-    "basic": 37
+    "basic": 23,
+    "ranked-choice": 2,
+    "approval": 1,
+    "single-choice": 1
   },
   "target_month_counts": {
-    "2025-01": 2,
-    "2025-02": 2,
-    "2025-03": 1,
-    "2025-04": 6,
-    "2025-05": 2,
+    "2024-02": 1,
+    "2024-03": 2,
+    "2024-05": 2,
+    "2024-06": 2,
+    "2024-09": 1,
+    "2024-10": 7,
+    "2025-02": 1,
+    "2025-04": 4,
     "2025-06": 1,
     "2025-07": 1,
-    "2025-08": 1,
-    "2025-09": 15,
-    "2025-10": 4,
-    "2025-11": 1,
+    "2025-11": 4,
     "2025-12": 1
   },
   "voting_power_states": {
-    "final": 5711,
-    "pending": 10
+    "final": 13649
   },
   "participation_basis": "Retained address vote records, unweighted; pending voting power is retained and flagged.",
   "windows": {
     "60": {
-      "empty_cohorts": 0,
-      "cohort_min": 1,
-      "cohort_median": 146.0,
-      "cohort_max": 188,
-      "median_outside_share": 0.20481927710843373,
-      "total_outside_votes": 599,
-      "total_reported_votes": 2117
+      "empty_cohorts": 7,
+      "cohort_min": 0,
+      "cohort_median": 130.0,
+      "cohort_max": 452,
+      "median_outside_share": 0.25390625,
+      "total_outside_votes": 1931,
+      "total_reported_votes": 4049
     },
     "90": {
-      "empty_cohorts": 0,
-      "cohort_min": 113,
-      "cohort_median": 169.0,
-      "cohort_max": 201,
-      "median_outside_share": 0.1566265060240964,
-      "total_outside_votes": 433,
-      "total_reported_votes": 2117
+      "empty_cohorts": 5,
+      "cohort_min": 0,
+      "cohort_median": 130.0,
+      "cohort_max": 520,
+      "median_outside_share": 0.234375,
+      "total_outside_votes": 1509,
+      "total_reported_votes": 4049
     },
     "180": {
       "empty_cohorts": 0,
-      "cohort_min": 197,
-      "cohort_median": 245.0,
-      "cohort_max": 367,
-      "median_outside_share": 0.09523809523809523,
-      "total_outside_votes": 336,
-      "total_reported_votes": 2117
+      "cohort_min": 124,
+      "cohort_median": 400.0,
+      "cohort_max": 1392,
+      "median_outside_share": 0.10752688172043011,
+      "total_outside_votes": 784,
+      "total_reported_votes": 4049
     }
   },
   "processed_sha256": {
-    "agents.csv.gz": "f02dee55851c1e08974be2a97f3b2328d2d0f1b1572289970daa06eee484411e",
-    "agreement.csv": "a342538619af0f1d2cd5be0b4fc0fda7fd88326580ac6ea5c6b9bfea5c3e52b6",
-    "cohorts.csv": "061217c69ec0a3d4a25ce7dd97a9a6326d1488e0265e64e4a0e43ac70ea1cfde",
-    "proposals.csv": "2efca9e756c690de716a499a75ad98278aa3d69767a8fe1bd887c96dfe703b7e",
-    "provenance.json": "dff798863380571b4d91087ebfe8ebfb50da5d93384023b30a94d9f666138c41",
-    "votes.csv.gz": "3b91270d61ebbc0d3909a9ec48d02f575c53c786bb4c460ed687b69b455fb215"
+    "agents.csv.gz": "98f797a406bfc0cb41ccc2fccb7de57c64225817c207f2a4fb419bcb5a76b80e",
+    "agreement.csv": "6ff64ad8bddfb7b35f7f355279a2b6e2b466986445f2f4a08fbedc0c3977e3a6",
+    "cohorts.csv": "dbfb17f4583cdf0119f852059ba1da424ef568e0ce0351bf53f53552323d4001",
+    "proposals.csv": "333638553207d73409132a82c83ccb21276312f3ae6567f557df6ae8f988dbcd",
+    "provenance.json": "a081bf8580e7bd00b530a40861ce426e610f2d326b42ed1e3f42a2d05647c883",
+    "votes.csv.gz": "cdd22b5a44af6fee472afd91daddeca5991d346e4bfa2d843dbbff1d42500f8c"
   }
 }

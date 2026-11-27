@@ -5,10 +5,19 @@ import tempfile
 import unittest
 from collections import defaultdict
 
-from dao_abm.data import clean, prepare_cohorts, read_raw
+from dao_abm.data import clean, prepare_cohorts, read_raw, select_reviewed
 
 
 class QualityTests(unittest.TestCase):
+    def test_document_review_applies_to_history_and_target(self):
+        ps = {'a': {'id': 'a'}, 'b': {'id': 'b'}}
+        vs = {'a': {'x': {}}, 'b': {'y': {}}}
+        selected, votes = select_reviewed(ps, vs, {'included': {'a': ['official.mdx']}})
+        self.assertEqual(set(selected), {'a'})
+        self.assertEqual(set(votes), {'a'})
+        with self.assertRaisesRegex(ValueError, 'unknown'):
+            select_reviewed(ps, vs, {'included': {'missing': ['official.mdx']}})
+
     def test_empty_cohort_is_preserved(self):
         p = {'id': 'target', 'start': 10, 'end': 20}
         rows = list(prepare_cohorts({'target': p}, defaultdict(dict), 10, 11, 90))

@@ -3,11 +3,19 @@ import unittest
 import numpy as np
 from scipy.special import logit
 
-from dao_abm.model import Participation, Proposal, m0_final_probabilities, simulate_path, temporal_split
+from dao_abm.model import Participation, Proposal, m0_final_probabilities, simulate_path, temporal_split, temporal_cutoffs
 from dao_abm.experiment import scenario, select_model, activity_weights
 
 
 class ResearchTests(unittest.TestCase):
+    def test_cutoffs_are_fixed_before_purging_labels(self):
+        ps = [Proposal(str(i), i*10, i*10+1, np.ones(2), np.array([0, -1])) for i in range(10)]
+        ps[4] = Proposal('4', 40, 65, ps[4].activity, ps[4].event_bins)
+        ps[6] = Proposal('6', 60, 85, ps[6].activity, ps[6].event_bins)
+        cuts = temporal_cutoffs(ps)
+        self.assertEqual(cuts, (60, 80))
+        train, _, _ = temporal_split(ps, cutoffs=cuts)
+        self.assertEqual([p.identifier for p in train], ['0', '1', '2', '3', '5'])
     def test_m0_reference_probability(self):
         coef = [logit(.1), logit(.1), 0]
         np.testing.assert_allclose(m0_final_probabilities([0, 1], coef, 2), [.19, .19])

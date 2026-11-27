@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from dao_abm.artifacts import verify_run
+from dao_abm.artifacts import verify_run, verify_processed
 
 
 def main():
@@ -19,6 +19,8 @@ def main():
     parser.add_argument('--processed', type=Path)
     args = parser.parse_args()
     manifest = verify_run(args.run)
+    if args.processed:
+        verify_processed(args.processed, manifest)
     if manifest.get("data_class") != "SIMULATED" or not manifest.get("selections"):
         parser.error("expected a completed ABM manifest")
     data = pd.read_csv(args.run / "scenarios.csv")
@@ -56,7 +58,7 @@ def main():
         counts = dates.dt.strftime('%Y-%m').value_counts().sort_index()
         axes[0].bar(counts.index, counts.values)
         axes[0].tick_params(axis='x', rotation=60, labelsize=7)
-        axes[0].set(xlabel='Tháng mở đề xuất năm 2025 UTC', ylabel='Số đề xuất', title='Độ phủ theo tháng')
+        axes[0].set(xlabel='Tháng mở đề xuất UTC', ylabel='Số đề xuất', title='Độ phủ theo tháng')
         axes[1].plot(dates, cohorts.cohort_size, 'o-', label='Địa chỉ trong H')
         axes[1].plot(dates, cohorts.cohort_voted, 'o', label='Địa chỉ trong H có phiếu')
         axes[1].set(xlabel='Thời điểm mở đề xuất UTC', ylabel='Số địa chỉ', title='Quy mô lịch sử và số quay lại')
