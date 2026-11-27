@@ -162,3 +162,8 @@ Phần nhóm cần tự xác nhận gồm Drive, đóng góp thực tế và di�
 Rà soát đã phát hiện 14/37 tiêu đề quảng bá lặp lại trong mẫu Gnosis. Đổi mẫu chính sang ID Snapshot được kho tài liệu ENS chính thức liên kết, giữ Gnosis làm thăm dò. Kỳ đích ENS 2024–2025, lịch sử 2023. Chọn W180 trước fit do W90 có H rỗng. Sau lọc có 39 proposal/13649 phiếu, 27 proposal đích và chia 16/5/6. M1 được validation chọn, MAE test 13,79 điểm phần trăm, baseline 22,53, M0 11,85. Không đổi lựa chọn theo test.
 
 Các lỗi kỹ thuật đã xử lý gồm checksum Git CRLF/LF, kiểm input toàn gói trước báo cáo, xuất báo cáo sang thư mục mới, chênh lệch SD có MCSE, Python 3.12 đúng requirements và mốc chia xác định trước purge. Bản nộp viết không làm slide theo yêu cầu mới.
+
+
+## Xác minh kết thúc
+
+44 test Python đạt, 9 test Forge đạt gồm 256 mẫu fuzz. Git blob khớp checksum cho cả gói ENS và gói Gnosis thăm dò. Bản xuất Git độc lập chạy demo và kiểm checksum thành công. 39 liên kết ID tới tài liệu ENS và byte của tài liệu nguồn đã được đối chiếu. Báo cáo 8 trang và tài liệu giải thích 3 trang đã render/kiểm ảnh. Các lỗi quan trọng từ rà soát đã sửa và kiểm hồi quy. Slide hoãn theo yêu cầu. Drive, danh tính/đóng góp thực tế và diễn tập là phần nhóm tự xác nhận.

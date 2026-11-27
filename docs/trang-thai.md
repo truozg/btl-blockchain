@@ -2,6 +2,8 @@
 
 ## Bản nghiên cứu chính sau rà soát dữ liệu
 
+Kiểm cuối đạt 44 test Python và 9 test Forge, gồm 256 mẫu fuzz. Demo và checksum chạy thành công từ bản xuất Git độc lập. Báo cáo 8 trang và tài liệu giải thích 3 trang đã render bằng Word và kiểm ảnh từng trang.
+
 Mẫu chính là các ID Snapshot được kho tài liệu ENS chính thức liên kết, gồm 39 proposal lịch sử/đích và 13649 phiếu có voting power final. Trong 27 proposal đích năm 2024–2025, cấu hình W180 chia 16 train, 5 validation, 6 test. W180 được chốt trước fit vì W90 có năm H rỗng. Lịch sử từ 2023 giúp khởi tạo cohort.
 
 Validation chọn M1. MAE test baseline 22,53, M0 11,85, M1 13,79 điểm phần trăm. M0 tốt hơn M1 trên test nhưng lựa chọn chính giữ theo validation. Kết quả quy mô M1 có trung bình khoảng 24%, SD từ 10,29 xuống 1,43 điểm phần trăm khi tăng N20 lên N1000. Sáu test cùng đạt các ngưỡng nên khả năng đánh giá phân loại còn hạn chế.

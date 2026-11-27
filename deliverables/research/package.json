@@ -87,5 +87,6 @@
   },
   "python_version": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
   "source_documents_license": "CC0-1.0; official ensdomains/docs LICENSE archived in source-documents.zip",
-  "source_documents_layout": "MDX files are relative to src/pages/dao/proposals; source_files_sha256 in proposal-review.json uses repository-relative paths."
+  "source_documents_layout": "MDX files are relative to src/pages/dao/proposals; source_files_sha256 in proposal-review.json uses repository-relative paths.",
+  "source_commit": "c4ac8679800112e8e4cbf295cd64f2be1bc79545"
 }
