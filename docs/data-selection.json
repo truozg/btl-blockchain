@@ -1,0 +1,44 @@
+{
+  "space_id": "gnosis.eth",
+  "status": "SELECTED_BEFORE_FIT",
+  "decision_reason": "Selected before fitting: complete vote counts pass, all 37 target proposals use basic ballots, W90 yields 16/6/8 train/validation/test after seven overlapping labels are purged. Study returning historical addresses; 433 of 2117 target votes are outside W90. Small held-out sample and uneven month coverage are limitations.",
+  "public_checks": [
+    {
+      "url": "https://raw.githubusercontent.com/gnosis/dao/master/daorequirements.md",
+      "checked_date": "2026-11-27",
+      "fields": [
+        "Snapshot space",
+        "governance context"
+      ],
+      "result": "The GnosisDAO acceptance criteria explicitly reference gnosis.eth. They discuss execution via Reality.eth and voting outcomes. Our address-count threshold is a research scenario distinct from these governance rules. Source read and archived locally."
+    },
+    {
+      "url": "https://hub.snapshot.org/graphql",
+      "checked_date": "2026-11-27",
+      "fields": [
+        "space.id",
+        "space.name",
+        "proposal.start",
+        "proposal.space.id"
+      ],
+      "result": "Metadata preflight returned gnosis.eth / GnosisDAO and 137 closed proposal records starting in 2024–2025. See docs/evidence/planning-preflight-20261127.json."
+    }
+  ],
+  "timestamp_decision": "Model the timestamp of the retained Snapshot vote. Do not interpret the trajectory as first participation unless message history supports it. Final turnout and address-count threshold are primary outcomes.",
+  "quality": {
+    "proposals_2024": 100,
+    "proposals_2025": 37,
+    "valid_vote_rows": 5721,
+    "split_counts_w90": {
+      "train": 16,
+      "validation": 6,
+      "test": 8
+    },
+    "purged": 7,
+    "all_target_type": "basic",
+    "timestamp_basis": "retained_snapshot_vote_created",
+    "first_vote_history_verified": false,
+    "outside_history_votes_w90": 433,
+    "reported_target_votes": 2117
+  }
+}
