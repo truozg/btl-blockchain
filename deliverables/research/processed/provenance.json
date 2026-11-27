@@ -1,0 +1,11 @@
+{
+  "space": "gnosis.eth",
+  "proposal_count": 137,
+  "history_lower": 1704067200,
+  "cohort_upper": 1767225600,
+  "timestamp_basis": "retained_snapshot_vote_created",
+  "data_class": "DERIVED",
+  "raw_manifest_sha256": "0bdec33c95b55b72e649e82e821ac22ed3e8b0adf57202d06635042c9cf68496",
+  "quality_flags": {},
+  "vote_interval": "[start, end)"
+}

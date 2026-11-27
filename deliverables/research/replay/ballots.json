@@ -1,0 +1,18 @@
+[
+  {
+    "voter_index": 19,
+    "vote_bin": 1,
+    "timestamp": 1795772940,
+    "support_scenario": true,
+    "address": "0x8626f6940e2eb28930efb4cef49b2d1f2c9c1199",
+    "transaction_hash": "0xe3da5792940e74315a05139d3e6d2c3f4d1375ee613c0f7664c2d11f1ded58fd"
+  },
+  {
+    "voter_index": 8,
+    "vote_bin": 2,
+    "timestamp": 1795773040,
+    "support_scenario": false,
+    "address": "0x23618e81e3f5cdf7f54c3d65f7fbc0abf5b21e8f",
+    "transaction_hash": "0x00f862d3b2e3aaf822abca3b249be59d02d4da8141a98eb7b1ae8977c99d09c0"
+  }
+]

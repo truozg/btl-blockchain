@@ -1,64 +1,65 @@
-# Khảo sát ảnh hưởng của quy mô tổ chức phi tập trung
+# Khảo sát ảnh hưởng của quy mô DAO bằng ABM
 
-*Investigating the Impact of Organizational Size on Decentralized Autonomous Organizations*
+Bài tập lớn nghiên cứu sự tham gia của địa chỉ từng hoạt động trong GnosisDAO. Dữ liệu gồm 137 đề xuất và 5.721 bản ghi phiếu trong 2024–2025. [Gói nghiên cứu](deliverables/research/) chứa dữ liệu và kết quả ngoại tuyến của lượt 27/11/2026.
 
-Bài tập lớn chủ đề 4. Phương pháp chính là mô hình dựa trên tác nhân (Agent-Based Modeling, ABM). Giai đoạn 1 xác định phạm vi và kiểm tra liệu dữ liệu biểu quyết công khai có đủ để hiệu chỉnh và kiểm định mô hình hay không.
+## Đọc trước
 
-- [Phạm vi, tiêu chí chọn DAO và phân công giai đoạn 1](docs/giai-doan-1.md)
-- [Nhật ký nguồn và kết quả kiểm tra](docs/kiem-chung-nguon.md)
-- [Từ điển dữ liệu thí điểm và quy trình đối chiếu](docs/du-lieu-thi-diem.md)
+- [Báo cáo](deliverables/bao-cao.docx) gồm bốn phần theo đề bài.
+- [Giải thích để bảo vệ](deliverables/Giai-thich-mo-hinh-ABM-va-ket-qua-DAO.docx) có ví dụ năm tác nhân và câu hỏi thường gặp.
+- [ODD](docs/odd.md), [trạng thái](docs/trang-thai.md), [demo](docs/phan-bien.md), [quyết định chọn DAO](docs/data-selection.json).
+- [Kiểm chất lượng](deliverables/research/audit/quality.json) và [metric dự báo](deliverables/research/evaluation/metrics.csv).
 
-## Tái lập thí điểm
+Slide được làm riêng ở đợt sau theo yêu cầu nhóm. Tài liệu giai đoạn 1 và bản phân tích đề cũ được giữ làm hồ sơ lịch sử.
 
-Chạy từ gốc repo bằng Python 3.10+ và `curl`. Công cụ thí điểm dùng thư viện chuẩn Python. Đã chạy trên Python 3.12.14.
+## Kết quả cần hiểu
 
-```bash
-python3 -m unittest discover -s tests -v
-python3 scripts/snapshot_pilot.py --out "data/runs/pilot-$(date -u +%Y%m%dT%H%M%SZ)"
+M0 được validation chọn trong sáu thiết kế. Ở W90/B12, tỷ lệ trung bình M0 khoảng 28% khi tăng N từ 20 lên 1000, trong khi SD giảm từ 10,24 xuống 1,45 điểm phần trăm. Xác suất đạt ngưỡng 20% tăng từ 82,8% lên 100%; ngưỡng 30% giảm từ 49,6% xuống 7,5%. Đây là kết quả mô phỏng có điều kiện trên luật hành vi và hệ số đã fit.
+
+Trên tám proposal test, MAE tỷ lệ cuối kỳ của baseline, M0, M1 lần lượt là 10,72, 13,51 và 17,08 điểm phần trăm. Baseline dự báo tốt hơn trong mẫu này. Bài giới hạn kết luận dự báo và dùng đối chứng giải tích để kiểm cơ chế quy mô. Các giới hạn gồm phiếu sửa, mẫu nhỏ, địa chỉ ngoài H, 10 bản ghi voting power pending và ngoại suy N được nêu trong báo cáo.
+
+## Chạy trên Windows
+
+Cần Python 3.10+ và curl. Dùng đường dẫn Python cài trên máy nếu lệnh `python` chưa trỏ đúng.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/setup_local.ps1 -Python python
+.venv/Scripts/python.exe -m unittest discover -s tests -v
+.venv/Scripts/python.exe scripts/demo.py
 ```
 
-Truyền `--spaces ens.eth` để giới hạn một DAO nếu cần chẩn đoán. Mỗi lần chạy cần thư mục đích mới. Công cụ lưu truy vấn và biến, byte phản hồi nếu nhận được, SHA-256, thời gian UTC, trạng thái truyền tải và nhật ký phân trang. `summary.json` ghi số đề xuất đóng có thời điểm bắt đầu trong từng năm và kiểm tra phiếu của tối đa hai đề xuất mỗi năm trên mỗi DAO. Mã thoát 1 có nghĩa ít nhất một ứng viên chưa hoàn tất đọc API. Trạng thái `API_READ_COMPLETED` chỉ xác nhận đã đọc các lát dữ liệu thí điểm. Đối chiếu nguồn công khai và quyết định chọn DAO thực hiện riêng.
+Demo dùng hệ số và hồ sơ train đã lưu, chạy 20 tác nhân và giải thích từng kỳ. Đổi `--n 5` để theo dõi ít tác nhân hơn. Nguồn được kiểm bằng checksum.
 
-`data/runs/` được bỏ qua bởi Git. Khi có dữ liệu hợp lệ, chuyển bản gốc bất biến và nhật ký lên Drive của nhóm, ghi liên kết và SHA-256 trong tài liệu nguồn. Báo cáo lỗi mạng hiện có tại [nhật ký truy vấn ngày 25/11/2026](docs/evidence/snapshot-proxy-20261125.jsonl).
+## Đọc và tái lập kết quả
 
-## Thiết lập đầy đủ và kiểm thử
+`deliverables/research/raw.zip` chứa phản hồi API, truy vấn, nhật ký và complete.json. `processed/` chứa bảng dẫn xuất, `run/` có hệ số, ID chia tập và 216.000 dòng thống kê ba ngưỡng từ 72.000 quỹ đạo kịch bản. `evaluation/` có sai số và chênh lệch quy mô. `package.json` kiểm checksum cả gói, `run/manifest.json` kiểm output mô phỏng.
 
-Môi trường đã kiểm là Linux x86_64, Python 3.12, Node với npm, Foundry 1.5.1, Solidity 0.8.30. Script cài môi trường Python theo danh sách đã ghim và xác minh SHA-256 của solc.
-
-```bash
-bash scripts/setup_local.sh
-.venv/bin/python -m unittest discover -s tests -v
-(cd chain && ../.tools/bin/forge test --offline --use ../.tools/bin/solc -vv)
-.venv/bin/python scripts/anvil_benchmark.py --out "data/runs/anvil-$(date -u +%Y%m%dT%H%M%SZ)"
+```powershell
+.venv/Scripts/python.exe -m dao_abm.experiment --processed deliverables/research/processed --config configs/experiment.json --out data/runs/abm-rerun --allow-retained-timestamp
+.venv/Scripts/python.exe scripts/evaluate_abm.py --run data/runs/abm-rerun --out data/runs/evaluation-rerun
+.venv/Scripts/python.exe scripts/plot_abm.py --run data/runs/abm-rerun --processed deliverables/research/processed --out data/runs/figures-rerun
 ```
 
-Benchmark tự mở và dừng Anvil ở loopback. Nó dùng tài khoản local do Anvil sinh, không ghi khóa. Nếu cổng 18545 đã dùng, chọn cổng khác qua `--port`. Đọc kết quả của lần chạy đã kiểm ở [CSV](deliverables/anvil/gas.csv), [receipts](deliverables/anvil/receipts.jsonl.gz) và [manifest](deliverables/anvil/manifest.json). Chạy lại cho kết quả logic tương đương. Mã giao dịch có thể thay đổi theo timestamp. Mạng thực và tiền thật nằm ngoài môi trường demo.
+Mỗi lượt dùng thư mục mới. Cờ timestamp xác nhận mô hình hóa thời điểm phiếu còn lưu. Seed và quy tắc được khóa trong cấu hình. W60/180 giữ cùng mốc chia, common_test dùng giao ID hợp lệ.
 
-## Dữ liệu và ABM sau khi xác minh nguồn
+Muốn dựng processed, giải nén raw.zip và chạy `python -m dao_abm.data --raw <raw-dir> --out <processed-dir>`. Thu dữ liệu mới bằng `scripts/collect_snapshot.py --space gnosis.eth --review docs/data-selection.json --out <new-raw-dir>`. Nguồn mới cần kiểm chất lượng và ghi mốc thu thập mới.
 
-Sau khi kiểm pilot và chọn đúng space, lập `review.json` với các khóa `space_id`, `decision_reason` và `public_checks`. Trong `public_checks` ghi URL, mốc kiểm UTC, những trường so sánh và kết quả thực. Dùng đúng ID trong hồ sơ thay cho biến `SPACE_ID`.
+## Blockchain local
 
-```bash
-.venv/bin/python scripts/collect_snapshot.py --space "$SPACE_ID" --review review.json --out data/runs/raw
-.venv/bin/python -m dao_abm.data --raw data/runs/raw --out data/runs/processed
-.venv/bin/python -m dao_abm.experiment --processed data/runs/processed \
-  --config configs/experiment.json --out data/runs/abm --allow-retained-timestamp
-.venv/bin/python scripts/plot_abm.py --run data/runs/abm --out data/runs/abm-figures
+Cần Node/npm để cài Foundry Windows. Script cài vào `.tools` và kiểm SHA-256 compiler từ danh sách chính thức.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/setup_chain.ps1
+.tools/bin/forge.exe test --root chain --use .tools/solc.exe -vv
+.venv/Scripts/python.exe scripts/replay_abm.py --run deliverables/research/run --processed deliverables/research/processed --out data/runs/replay-rerun
+.venv/Scripts/python.exe scripts/anvil_benchmark.py --out data/runs/anvil-rerun
 ```
 
-Cờ timestamp giả định dùng thời điểm phiếu cuối còn lưu trong Snapshot. Chỉ dùng sau khi kiểm lịch sử sửa phiếu hoặc ghi rõ quyết định chuyển mục tiêu sang thời gian phiếu lưu lại. Công cụ từ chối bản raw thiếu dấu hoàn tất hay lệch checksum, hoặc số dòng phiếu lệch số phiếu API. Nếu tập kiểm định rỗng sau khi loại nhãn chưa đóng tại mốc chia, xem lại số lượng đề xuất và phạm vi, ghi quyết định kiểm toán trước khi hiệu chỉnh.
+Replay mở/dừng Anvil loopback, phát lại sự tham gia do ABM sinh ra, gán yes/no theo kịch bản và lưu receipt. Lượt hiện tại có 2/20 người tham gia, dưới ngưỡng 4 phiếu, kết quả Python/Solidity khớp. Benchmark chạy lại tại [anvil-current](deliverables/research/anvil-current/) có 12 kịch bản và 701 receipt thành công. Dùng `--port` khác cho benchmark nếu cổng mặc định bận.
 
-| Mô-đun | Đầu vào → đầu ra và cách kiểm |
-|---|---|
-| `scripts/collect_snapshot.py` | Hồ sơ chọn DAO → raw có manifest và thống kê phiếu. Dùng pilot để chẩn đoán quyền mạng và schema. |
-| `dao_abm.data` | Raw đã xác minh → cohort, tác nhân, phiếu, đề xuất và đồng thuận dạng bảng. Kiểm checksum, quan hệ, trạng thái và mốc thời gian. Quy tắc ở [từ điển dữ liệu](docs/du-lieu-thi-diem.md). |
-| `dao_abm.model` | Tập nguy cơ và hệ số → hazard logistic và quỹ đạo đồng thời Mesa. Kiểm hệ số hữu hạn, F trễ một kỳ, chống phiếu lặp. |
-| `dao_abm.experiment` | Cohort theo thời gian và cấu hình → validation/test, replications và tổng hợp kịch bản. Kiểm tách thời gian, điều kiện đủ nhãn, làm tròn quorum và lần không đạt. |
-| `chain/`, `scripts/anvil_benchmark.py` | Danh sách địa chỉ local và phiếu kịch bản → receipt, Gas và kết quả đối chiếu. Forge kiểm deadline, quyền tham gia, hòa phiếu và kết quả. |
-| `scripts/plot_abm.py` | Lượt ABM đã hoàn tất → biểu đồ kết quả mô phỏng và khoảng bất định. Cần manifest và CSV từ cùng lượt. |
+Linux/WSL dùng `bash scripts/setup_local.sh`, `.venv/bin/python` và đường dẫn Foundry tương ứng.
 
-[Xem đặc tả ODD và công thức](docs/odd.md) · [Demo và phản biện](docs/phan-bien.md) · [Trạng thái toàn dự án](docs/trang-thai.md)
+## Báo cáo viết và đóng góp nhóm
 
-## Báo cáo và slide
+`scripts/build_research_report.py` tạo hai tài liệu Word của lượt đã lưu và không tạo slide. Khi dùng dữ liệu khác, cần viết lại diễn giải theo kết quả mới. `build_deliverables.py` thuộc bản tiến độ cũ.
 
-Báo cáo và slide hiện chứa phương pháp cùng kết quả đã xác thực trên Anvil. Phần thực nghiệm hành vi DAO ghi trạng thái chờ dữ liệu. Tái tạo hai tệp và biểu đồ Gas từ lượt kiểm thử đã lưu bằng `.venv/bin/python scripts/build_deliverables.py`.
+[Nhật ký đóng góp](docs/nhat-ky-dong-gop.md) dùng ghi công việc thật. Drive và quyền xem phải kiểm trên thư mục thực tế. Nhóm cần diễn tập bằng lời của mình.

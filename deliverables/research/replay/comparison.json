@@ -1,0 +1,45 @@
+{
+  "model": "M0",
+  "n": 20,
+  "seed": 20251125,
+  "replicate": 0,
+  "traits_seed": 1057246547,
+  "vote_seed": 1952619629,
+  "path": [
+    0,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "python_result": [
+    1,
+    1,
+    0,
+    0,
+    1
+  ],
+  "solidity_result": [
+    1,
+    1,
+    0,
+    0,
+    1
+  ],
+  "match": true,
+  "vote_count": 2,
+  "quorum_bp": 2000,
+  "choice_basis": "Fixed index modulo 3 scenario; ABM models participation only.",
+  "source_manifest_sha256": "7c4990701d7b340c8ce1c6ce6131d3fab964fc2205ab040e2f11f5dae23ac26b",
+  "outputs_sha256": {
+    "ballots.json": "68b9cce87fe18e4ae5683daa390b559d40c50a5a5d6c70fc876b292224920f61",
+    "receipts.json": "19b862f4f3030cae7a78b79b9e81654a6d1d941702c1e5f569c67bcdbdaf1a38"
+  }
+}

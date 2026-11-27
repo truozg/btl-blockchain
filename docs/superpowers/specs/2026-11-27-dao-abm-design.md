@@ -1,6 +1,6 @@
 # Thiết kế hoàn thiện bài tập lớn ABM về quy mô DAO
 
-Ngày lập 27/11/2026. Trạng thái đề xuất để nhóm đọc và phản hồi trước khi thay đổi mô hình.
+Ngày lập 27/11/2026. Đã được người dùng duyệt. Người dùng yêu cầu làm slide riêng ở đợt sau.
 
 ## Mục tiêu
 

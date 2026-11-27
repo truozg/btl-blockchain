@@ -1,0 +1,26 @@
+{
+  "classification": {
+    "inputs": "SCENARIO",
+    "receipts": "OBSERVED (local Anvil)",
+    "summary": "DERIVED"
+  },
+  "quorum_basis_points": 2000,
+  "sizes": [
+    20,
+    50,
+    100,
+    250,
+    500,
+    1000
+  ],
+  "blockchain": "local Anvil",
+  "hardfork": "prague",
+  "chain_id": 31337,
+  "anvil_version": "anvil Version: 1.5.1-v1.5.1",
+  "solc_version": "0.8.30",
+  "receipt_count": 701,
+  "outputs_sha256": {
+    "gas.csv": "bd27ebaabd45c19eafa3b04bfa81dafcea2226375f0bf07353133e15df36a9bb",
+    "receipts.jsonl.gz": "bc7f94602bbd776eca0f8f3b89fbd6d81061a0522a0a084b538850a8ae42a3dd"
+  }
+}

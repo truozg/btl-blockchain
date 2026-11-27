@@ -24,6 +24,8 @@ def audit(processed, out):
         'target_proposals': len(target), 'valid_vote_rows_history_and_target': len(votes),
         'type_counts': target.type.fillna('missing').value_counts().to_dict(),
         'target_month_counts': pd.to_datetime(target.start, unit='s', utc=True).dt.strftime('%Y-%m').value_counts().sort_index().to_dict(),
+        'voting_power_states': votes.voting_power_state.fillna('missing').value_counts().to_dict(),
+        'participation_basis': 'Retained address vote records, unweighted; pending voting power is retained and flagged.',
         'windows': {},
     }
     for window, rows in merged.groupby('window'):

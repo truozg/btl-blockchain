@@ -46,10 +46,15 @@ F(0)=0 và mọi tác nhân chưa tham gia. Trong kiểm định, lấy a(i) t�
 
 Với kỳ t và tác nhân chưa tham gia, M0 dùng h(i,t) = sigmoid(α(t) + β₁a(i)). M1 thêm β₂F(t−1). Sigmoid(z) = 1/(1+exp(−z)). Ước lượng bằng tổng log-loss cộng phạt L2 λ||θ||²/2. λ=1 là lựa chọn thiết kế trước khi fit. a(i) là số đề xuất lịch sử có phiếu hợp lệ của địa chỉ trong cửa sổ chia cho số đề xuất đã đóng trong cửa sổ. Địa chỉ rời tập nguy cơ từ kỳ sau sự kiện đầu tiên trong mô hình.
 
-Chia theo mốc gần 60/20/20, giữ đề xuất mở cùng thời điểm trong cùng phần và bỏ nhãn còn mở tại từng mốc. Chọn mô hình theo Brier rồi MAE trên validation. Dự báo từ khi mở dùng F nội sinh do mô phỏng tạo ra. Đánh giá test bằng MAE tỷ lệ cuối kỳ, MAE quỹ đạo, Brier và MAE thời gian giới hạn đến ngưỡng.
+Chia theo mốc gần 60/20/20, giữ đề xuất mở cùng thời điểm trong cùng phần và bỏ nhãn còn mở tại từng mốc. Chọn mô hình theo MAE tỷ lệ cuối kỳ rồi Brier ngưỡng 20% trên validation, hòa chọn M0. Baseline dự báo tỷ lệ trung bình train được so bằng MAE cuối kỳ. Dự báo từ khi mở dùng F nội sinh do mô phỏng tạo ra. Đánh giá test bằng MAE tỷ lệ cuối kỳ, MAE quỹ đạo, Brier và MAE thời gian giới hạn đến ngưỡng.
 
 Ngưỡng theo số địa chỉ là ceil(qN). Thời gian phát hiện được ghi cuối kỳ đạt ngưỡng. Trường hợp không đạt có chỉ báo kiểm duyệt bên phải và đóng góp thời gian hết hạn vào trung bình giới hạn. Khi thời hạn cố định, thời gian tương đối có thể nhân với độ dài thực của kịch bản để đổi đơn vị.
 
-Thử N trong {20, 50, 100, 250, 500, 1000}, ngưỡng {20%, 10%, 30%}, cửa sổ {90, 60, 180} ngày. Bắt đầu 100 lần và thêm theo khối 100 đến khi sai số Monte Carlo quy hoạch của xác suất ngưỡng ≤0,02 hoặc tối đa 2.000 lần. Báo SD, phân vị, khoảng Wilson và các lần không đạt. Đây là độ bất định có điều kiện trên tham số đã fit. Tập dữ liệu nhỏ, phụ thuộc thời gian, dị biệt đề xuất và bất định tham số cần cân nhắc riêng.
+Thử N trong {20, 50, 100, 250, 500, 1000}, ngưỡng {20%, 10%, 30%}, cửa sổ {90, 60, 180} ngày. Cấu hình nghiên cứu hiện hành dùng 1000 lần lặp cố định và 1000 lần mô phỏng mỗi proposal kiểm định. Cấu hình cũ vẫn hỗ trợ dừng thích nghi nếu thiếu khóa repeats. Độ nhạy W dùng cùng mốc chia thời gian và so sánh thêm trên giao ID hợp lệ. Kiểm B=6/24 và lấy hồ sơ cân bằng theo proposal được chạy riêng. Báo SD, phân vị, khoảng Wilson và các lần không đạt. Đây là độ bất định có điều kiện trên tham số đã fit. Tập dữ liệu nhỏ, phụ thuộc thời gian, dị biệt đề xuất và bất định tham số cần cân nhắc riêng.
 
 Giả thuyết được đánh giá hai chiều, gồm tỷ lệ tham gia thay đổi, độ biến động thay đổi và M1 có hiệu năng dự báo khác M0. Với M0 độc lập và cấu hình hoạt động cố định, tăng N có thể thu hẹp độ phân tán mà giữ trung bình. Quy tắc làm tròn có thể ảnh hưởng xác suất vượt ngưỡng. Không suy nhân quả từ β₂. Độ ổn định mô phỏng hiện đo phân tán của tỷ lệ tham gia và biến đạt ngưỡng. Độ ổn định lựa chọn cuối chưa định lượng, vì mô hình không sinh lựa chọn.
+
+
+## Kết quả hiện hành và giới hạn kiểm định
+
+GnosisDAO có 37 proposal đích, chia 16 train, 6 validation và 8 test sau khi purge 7 proposal. M0 được chọn ở cả sáu thiết kế, baseline có MAE test thấp hơn M0/M1. N train chính trong 113–183, các kịch bản N chính nằm ngoài khoảng này. Phiếu được đếm theo bản ghi địa chỉ không trọng số, có 10 voting power pending trong tổng 5721 dòng. Các kết luận có điều kiện trên hệ số đã fit. Xem deliverables/research/run/manifest.json và báo cáo hiện hành.

@@ -8,7 +8,7 @@
 
 **Tech Stack:** Python 3.10+, Mesa 3.3.1, NumPy, pandas, SciPy, Matplotlib, Solidity 0.8.30, Foundry/Anvil 1.5.1. Hỗ trợ chạy trên Windows qua môi trường Python riêng và Foundry phù hợp hoặc WSL.
 
-**Spec:** [Thiết kế](../specs/2026-11-27-dao-abm-design.md). Thiết kế và kế hoạch đang đề xuất để đọc trước khi triển khai thay đổi mô hình.
+**Spec:** [Thiết kế](../specs/2026-11-27-dao-abm-design.md). Người dùng đã duyệt và cho phép triển khai. Theo cập nhật mới nhất, phần slide được thực hiện riêng ở đợt sau.
 
 ## Ràng buộc chung
 
@@ -146,3 +146,12 @@
 ## Tự rà soát kế hoạch
 
 Mỗi yêu cầu thiết kế đã được gắn nhiệm vụ 1–6. Giữ giao diện `Participation.run`, cohort và provenance hiện có. Rủi ro thời gian, H rỗng, nhãn một phía, làm tròn và deadline có bước kiểm cụ thể. Mức tính toán chính được khóa bằng số lần lặp, các nhánh mở rộng chỉ thực hiện khi có bằng chứng cần thiết. Công việc đòi hỏi danh tính/thao tác thành viên được ghi là phần phải kiểm cùng nhóm.
+
+
+## Nhật ký thực hiện ngày 27/11/2026
+
+Nhiệm vụ 1–5 đã thực hiện với dữ liệu GnosisDAO thật, 35 test Python đạt và 9 test Forge đạt gồm 256 mẫu fuzz. Nhiệm vụ 6 đã hoàn thành báo cáo 8 trang, tài liệu giải thích 3 trang và hướng dẫn demo. Các bước slide được hoãn theo yêu cầu người dùng. Các checkbox trên là danh sách thiết kế ban đầu; trạng thái thực hiện căn cứ nhật ký này và commit.
+
+Baseline có MAE test thấp hơn M0/M1 nên kết luận dự báo được giới hạn. W90 có 16/6/8 proposal sau purge. Bản ghi thời gian là phiếu còn lưu, 10 voting power pending được nêu rõ. Gói raw/processed/run/evaluation/replay/anvil-current nằm tại deliverables/research. Báo cáo được render bằng Word và kiểm ảnh từng trang do renderer LibreOffice chuẩn không có trên máy Windows.
+
+Phần nhóm cần tự xác nhận gồm Drive, đóng góp thực tế và diễn tập trả lời/bấm giờ. Lựa chọn kiến trúc vẫn là M0/M1 tối giản. Không phát sinh mạng xã hội hoặc cơ chế học thích nghi. Rà soát độc lập cuối đang thực hiện.

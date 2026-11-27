@@ -1,5 +1,25 @@
 # Demo và câu hỏi phản biện
 
+## Demo hiện hành của lượt nghiên cứu ngày 27/11/2026
+
+1. Mở tài liệu giải thích và tự tính H, a(i) với ví dụ năm tác nhân.
+2. Chạy `.venv/Scripts/python.exe scripts/demo.py`. Đọc xác suất kỳ đầu, F trễ và số người mới tham gia mỗi kỳ. Có thể đổi `--n 5` để theo dõi từng người.
+3. Mở `deliverables/research/run/scenarios.csv` và hình `abm-variation.png`. Giải thích SD giảm theo N trong khi trung bình M0 gần 28%.
+4. Mở `abm-thresholds.png`. Giải thích vì sao ngưỡng 20% và 30% thay đổi ngược chiều khi dao động giảm.
+5. Mở `evaluation/metrics.csv`. Nói rõ baseline test tốt hơn M0/M1 và kết luận dự báo còn hạn chế.
+6. Khi có Foundry, chạy replay theo README vào thư mục mới. Nếu chỉ đọc hồ sơ, dùng `replay/comparison.json` và receipt lưu sẵn. Lượt gốc N20 có 2 phiếu, chưa đạt ngưỡng 4, hai triển khai khớp.
+
+Demo riêng mục tiêu 1–2 phút, cần nhóm tự diễn thử. Không coi thời lượng đề xuất là thời lượng đã đo.
+
+## Câu trả lời cần bổ sung
+
+- **Tại sao mô hình chưa tốt hơn baseline mà vẫn nghiên cứu?** Baseline kiểm khả năng dự báo. ABM cho phép thí nghiệm luật cố định và đối chiếu giải tích. Kết quả dự báo yếu làm giới hạn phạm vi kết luận thực tế.
+- **Ngưỡng q có phải quorum thật của GnosisDAO?** Đây là ngưỡng nghiên cứu theo số địa chỉ. Cơ chế trọng số và thực thi DAO được mô tả riêng.
+- **N nào được dữ liệu hỗ trợ trực tiếp?** N train chính trong 113–183. Sáu mức kịch bản chính nằm ngoài khoảng này và được ghi ngoại suy.
+- **Phiếu pending được tính thế nào?** Phép đếm tham gia giữ bản ghi địa chỉ, công khai 10 trạng thái voting power pending và không suy ra sức nặng từ chúng.
+
+Phần bên dưới giữ hướng dẫn của bản tiến độ cũ, đọc cùng trạng thái hiện hành.
+
 ## Demo tái lập
 
 1. Mở từ điển dữ liệu, trình bày một truy vấn thí điểm và nhật ký HTTP. Tại phiên có mạng, chạy lại theo README và chỉ hiển thị bản ghi thực nhận.

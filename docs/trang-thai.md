@@ -1,5 +1,15 @@
 # Trạng thái và bằng chứng dự án
 
+## Lượt nghiên cứu đã hoàn thành ngày 27/11/2026
+
+Đã chọn GnosisDAO trước khi fit, thu đủ 137 đề xuất và 5.721 bản ghi phiếu trong 2024–2025. Có 37 đề xuất đích năm 2025, 16 train, 6 validation, 8 test và 7 nhãn bị purge do chồng thời gian. Sáu thiết kế, hai mô hình và sáu mức N đã chạy 1000 lần mỗi tổ hợp. Gói kết quả đầy đủ ở [deliverables/research](../deliverables/research/).
+
+M0 được validation chọn, nhưng baseline có MAE test thấp hơn M0/M1. Kết luận chính là hiệu ứng quy mô hữu hạn trong cơ chế mô hình. Khả năng dự báo hành vi DAO và bất định tham số còn hạn chế. Timestamp là bản ghi còn lưu, 10 phiếu có voting power pending được giữ trong phép đếm địa chỉ và ghi rõ giới hạn.
+
+Đã chạy lại 9 test Forge gồm 256 mẫu fuzz, 12 kịch bản benchmark với 701 receipt, và phát lại một vector ABM N20 trên Anvil khớp Python/Solidity. [Báo cáo](../deliverables/bao-cao.docx) và [giải thích để bảo vệ](../deliverables/Giai-thich-mo-hinh-ABM-va-ket-qua-DAO.docx) đã cập nhật. Slide được để riêng theo yêu cầu mới của người dùng. Drive, đóng góp cá nhân và thời lượng nhóm diễn tập cần nhóm xác nhận thực tế.
+
+Các phần dưới ghi lịch sử trước khi hoàn thành thực nghiệm.
+
 ## Cập nhật lập kế hoạch ngày 27/11/2026
 
 Đã đọc thành công metadata Snapshot của ba ứng viên trong kỳ 2024–2025. Số proposal mở trong 2025 trước kiểm chất lượng là ENS 13, Arbitrum 55, GnosisDAO 37. Vì vậy, trạng thái BLOCKED do CONNECT 403 trong bảng cũ bên dưới là lịch sử của lần kiểm ngày 25/11. Độ đầy đủ của phiếu, lựa chọn DAO, hiệu chỉnh và thực nghiệm ABM vẫn cần hoàn thành.
