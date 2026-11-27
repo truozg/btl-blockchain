@@ -1,0 +1,65 @@
+{
+  "purpose": "planning metadata preflight; votes not collected",
+  "source": "https://hub.snapshot.org/graphql",
+  "summary": [
+    {
+      "space": "ens.eth",
+      "identity": {
+        "id": "ens.eth",
+        "name": "ENS"
+      },
+      "proposal_counts": {
+        "2024": 20,
+        "2025": 13
+      },
+      "proposal_total": 33,
+      "reported_votes_2025": 1642,
+      "status": "METADATA_READ"
+    },
+    {
+      "space": "arbitrumfoundation.eth",
+      "identity": {
+        "id": "arbitrumfoundation.eth",
+        "name": "Arbitrum DAO"
+      },
+      "proposal_counts": {
+        "2024": 212,
+        "2025": 55
+      },
+      "proposal_total": 267,
+      "reported_votes_2025": 161048,
+      "status": "METADATA_READ"
+    },
+    {
+      "space": "gnosis.eth",
+      "identity": {
+        "id": "gnosis.eth",
+        "name": "GnosisDAO"
+      },
+      "proposal_counts": {
+        "2024": 100,
+        "2025": 37
+      },
+      "proposal_total": 137,
+      "reported_votes_2025": 2117,
+      "status": "METADATA_READ"
+    }
+  ],
+  "raw_directory": "data\\runs\\planning-preflight-20261127",
+  "files_sha256": {
+    "00001-space.request.json": "57ab5aad608aa5804772e7915caa8ae6056c49559ae38b5e0ad0e13d0098a453",
+    "00001-space.response.raw": "4670ee7a9b1c269e6ad47a1fba122483157c74d4ab3886eef6104f6404a7a3ea",
+    "00002-proposals.request.json": "be514cd49bd9562c3d8728555285cc6e3f17d15f84271a8bd21ff46ded207fe7",
+    "00002-proposals.response.raw": "a4f4bba49935d9a873ec6e0e6ccdca76b8eba44377cd9bf6df4f2af63c3f0779",
+    "00003-space.request.json": "5eafc11ef61dc3c8aae388322ef079e76c287f6f2eb4ce36d46faeaeaa43d291",
+    "00003-space.response.raw": "b1465b4d70e7dabd748cbe9a2a7a77de86c7372bc69cb9bef3647c06f95715e7",
+    "00004-proposals.request.json": "7e2a5d4a7b899be906226f70c5848b482c3420a571460a3e17101343d040d1db",
+    "00004-proposals.response.raw": "e7686db2716ef6f91695d66cbe42150dbaeb7553d1690ee1b2ce05221340a06b",
+    "00005-space.request.json": "0194aaab289df1e35f0e48fd0316f5fc60e8a9f5ad8fa76460649c260f4874f6",
+    "00005-space.response.raw": "1b96120ea02a811660c635ed31f116bf8092dd084e5d7b720ddeeb68d08a6f08",
+    "00006-proposals.request.json": "05ce532a5856827e6de112c41616cf8ca25d1df9406cef4d1f2c22e7daa0e1ad",
+    "00006-proposals.response.raw": "bc4edd5f82104434f95d421effcffb79c128a0f5f96af08bf0ab3f3fde416c65",
+    "requests.jsonl": "008385650fb94357dc170c8ccb54ee4bb9fdb95b31bfa6032e9d0a3012ac0905",
+    "summary.json": "2e077cf4b1ad1517cf761932eccafe7b15f7a640ff901574bc20cd7a0c3f2867"
+  }
+}

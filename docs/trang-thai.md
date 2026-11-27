@@ -1,5 +1,13 @@
 # Trạng thái và bằng chứng dự án
 
+## Cập nhật lập kế hoạch ngày 27/11/2026
+
+Đã đọc thành công metadata Snapshot của ba ứng viên trong kỳ 2024–2025. Số proposal mở trong 2025 trước kiểm chất lượng là ENS 13, Arbitrum 55, GnosisDAO 37. Vì vậy, trạng thái BLOCKED do CONNECT 403 trong bảng cũ bên dưới là lịch sử của lần kiểm ngày 25/11. Độ đầy đủ của phiếu, lựa chọn DAO, hiệu chỉnh và thực nghiệm ABM vẫn cần hoàn thành.
+
+[Hồ sơ kiểm tra mới](evidence/planning-preflight-20261127.json) lưu thống kê và checksum tệp gốc. [Kế hoạch hoàn thiện](superpowers/plans/2026-11-27-dao-abm-improvement.md) và [thiết kế đề xuất](superpowers/specs/2026-11-27-dao-abm-design.md) mô tả các bước tiếp theo. GnosisDAO là ứng viên ưu tiên kiểm dữ liệu, chưa phải quyết định chọn DAO cuối cùng.
+
+## Bảng trạng thái của lượt triển khai trước
+
 | Giai đoạn | Trạng thái | Bằng chứng và phần còn lại |
 |---|---|---|
 | 1 · Nguồn và phạm vi | BLOCKED | Đã đọc đề và xác nhận cả ba Space ID. Pilot chạy và gặp CONNECT 403 trước khi nhận byte từ GraphQL. Chờ mở quyền, xác minh số đề xuất, mẫu phiếu và chọn DAO. |
