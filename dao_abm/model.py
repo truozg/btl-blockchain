@@ -16,14 +16,13 @@ class Proposal:
     event_bins: np.ndarray
 
 
-def temporal_split(proposals):
+def temporal_split(proposals, cutoffs=None):
     """Group tied starts and purge unfinished labels at fit and selection cutoffs."""
     ordered = sorted(proposals, key=lambda p: (p.start, p.identifier))
     n = len(ordered)
     if n < 5:
         raise ValueError("Need at least five evaluable proposals and three distinct time groups")
-    validation_start = ordered[n * 3 // 5].start
-    test_start = ordered[n * 4 // 5].start
+    validation_start, test_start = cutoffs or (ordered[n * 3 // 5].start, ordered[n * 4 // 5].start)
     train = [p for p in ordered if p.start < validation_start and p.end < validation_start]
     validation = [p for p in ordered if validation_start <= p.start < test_start and p.end < test_start]
     test = [p for p in ordered if p.start >= test_start]
@@ -74,6 +73,37 @@ class Voter(Agent):
         self.vote_bin = None
 
 
+def m0_final_probabilities(activity, coefficients, bins):
+    """Exact final participation probabilities for the independent M0 model."""
+    activity = np.asarray(activity)
+    hazards = expit(np.asarray(coefficients[:bins])[:, None] + coefficients[bins] * activity)
+    return 1 - np.prod(1 - hazards, axis=0)
+
+
+def advance_votes(vote_bins, activity, coefficients, bins, step, rng):
+    """One simultaneous update shared by Mesa and the numeric batch runner."""
+    prior = np.count_nonzero(vote_bins >= 0) / len(activity)
+    signal = coefficients[-1] * prior if len(coefficients) == bins + 2 else 0
+    p = expit(coefficients[step] + coefficients[bins] * activity + signal)
+    new = (vote_bins < 0) & (rng.random(len(activity)) < p)
+    vote_bins[new] = step
+    return new
+
+
+def simulate_path(activity, coefficients, bins, seed):
+    """Same update and RNG as Mesa, without constructing agents for each repetition."""
+    activity = np.asarray(activity)
+    if len(activity) == 0:
+        raise ValueError("At least one agent is required")
+    vote_bins = np.full(len(activity), -1, dtype=int)
+    rng = np.random.default_rng(int(seed))
+    path = []
+    for step in range(bins):
+        advance_votes(vote_bins, activity, coefficients, bins, step, rng)
+        path.append(np.count_nonzero(vote_bins >= 0))
+    return np.asarray(path)
+
+
 class Participation(Model):
     """A proposal is one run; agents register once and share the prior-bin signal."""
 
@@ -92,13 +122,7 @@ class Participation(Model):
         step = len(self.cumulative)
         if step >= self.bins:
             raise ValueError("Proposal has already ended")
-        prior = np.count_nonzero(self.vote_bins >= 0) / len(self.voters)
-        coefficients = self.coefficients
-        signal = coefficients[-1] * prior if len(coefficients) == self.bins + 2 else 0
-        p = expit(coefficients[step] + coefficients[self.bins] * self.activity + signal)
-        # Draw for all agents so paired runs align even when prior outcomes differ.
-        new = (self.vote_bins < 0) & (self.rng.random(len(self.voters)) < p)
-        self.vote_bins[new] = step
+        new = advance_votes(self.vote_bins, self.activity, self.coefficients, self.bins, step, self.rng)
         for i in np.flatnonzero(new):
             self.voters[i].vote_bin = step
         self.cumulative.append(int(np.count_nonzero(self.vote_bins >= 0)))
