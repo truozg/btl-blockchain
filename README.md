@@ -65,6 +65,7 @@ Dùng lượt mô phỏng đã lưu để chạy lại bước đánh giá và v
 ```powershell
 .venv/Scripts/python.exe scripts/evaluate_abm.py --run deliverables/research/run --out data/runs/evaluation-saved
 .venv/Scripts/python.exe scripts/plot_abm.py --run deliverables/research/run --processed deliverables/research/processed --out data/runs/figures-saved
+.venv/Scripts/python.exe scripts/build_research_report.py --out data/runs/report-saved
 ```
 
-`scripts/build_research_report.py` tạo báo cáo Word và hướng dẫn từ gói đã khóa, có biểu đồ độ nhạy M1. `scripts/build_presentation_script.py` tạo kịch bản thuyết trình. Khi dùng dữ liệu khác, cần viết lại diễn giải.
+Lệnh tạo báo cáo lưu bản Word, hướng dẫn và biểu đồ độ nhạy M1 vào `data/runs/report-saved`. `scripts/build_presentation_script.py` tạo kịch bản thuyết trình. Khi dùng dữ liệu khác, cần viết lại diễn giải.
