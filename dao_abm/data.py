@@ -130,14 +130,34 @@ def comparable_agreement(proposal, votes):
     return "available", n, maximum / n, json.dumps(leaders)
 
 
+def select_reviewed(proposals, votes, review):
+    """Apply the same documented-ID population to historical and target records."""
+    included = review.get('included', {})
+    if not included or not all(included.values()):
+        raise ValueError('Document review needs included IDs and source references')
+    if not set(included).issubset(proposals):
+        raise ValueError('Document review contains unknown proposal IDs')
+    return ({pid: proposals[pid] for pid in included},
+            {pid: votes[pid] for pid in included})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument('--proposal-review', type=Path)
     args = parser.parse_args()
     complete, proposals, votes = read_raw(args.raw)
     proposals, votes, issues = clean(complete["space"], proposals, votes)
-    cohort_lower = int(pd.Timestamp("2025-01-01", tz="UTC").timestamp())
+    review_info = {}
+    if args.proposal_review:
+        review = json.loads(args.proposal_review.read_text(encoding='utf-8'))
+        all_ids = set(proposals)
+        proposals, votes = select_reviewed(proposals, votes, review)
+        review_info = {'proposal_review_sha256': hashlib.sha256(args.proposal_review.read_bytes()).hexdigest(),
+                       'included_ids': sorted(proposals), 'excluded_ids': sorted(all_ids - set(proposals)),
+                       'inclusion_rule': review['inclusion_rule']}
+    cohort_lower = complete.get('cohort_lower', int(pd.Timestamp("2025-01-01", tz="UTC").timestamp()))
     samples, cohorts = [], []
     for window in (60, 90, 180):
         for p, users, prior, beyond in prepare_cohorts(
@@ -178,7 +198,7 @@ def main():
     ]).to_csv(args.out / "agreement.csv", index=False)
     raw_manifest = args.raw / "requests.jsonl"
     (args.out / "provenance.json").write_text(json.dumps({
-        **complete, "data_class": "DERIVED",
+        **complete, **review_info, "data_class": "DERIVED",
         "raw_manifest_sha256": hashlib.sha256(raw_manifest.read_bytes()).hexdigest(),
         "quality_flags": issues, "vote_interval": "[start, end)",
     }, indent=2) + "\n")

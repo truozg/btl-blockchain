@@ -1,0 +1,42 @@
+[
+  {
+    "voter_index": 7,
+    "vote_bin": 0,
+    "timestamp": 1795775320,
+    "support_scenario": true,
+    "address": "0x14dc79964da2c08b23698b3d3cc7ca32193d9955",
+    "transaction_hash": "0xd1fdab992454e0485368513106453fdd76edde75c677c71ec0ae7f7651ccc1a6"
+  },
+  {
+    "voter_index": 14,
+    "vote_bin": 0,
+    "timestamp": 1795775321,
+    "support_scenario": false,
+    "address": "0xdf3e18d64bc6a983f673ab319ccae4f1a57c7097",
+    "transaction_hash": "0xe010faecbc056acdcb07d99b51706003306fc6a7d58778f95a5a27bd7454528e"
+  },
+  {
+    "voter_index": 15,
+    "vote_bin": 0,
+    "timestamp": 1795775322,
+    "support_scenario": true,
+    "address": "0xcd3b766ccdd6ae721141f452c550ca635964ce71",
+    "transaction_hash": "0x414c96b885e9ef2ba219253c8f418d3934296f52dd8db87ca95e3c16596ddc6f"
+  },
+  {
+    "voter_index": 10,
+    "vote_bin": 3,
+    "timestamp": 1795775620,
+    "support_scenario": true,
+    "address": "0xbcd4042de499d14e55001ccbb24a551f3b954096",
+    "transaction_hash": "0x731bfd6977b2e0ece9e82de39e7e3885f0fe3084d9aa926fe969b76354acbfe7"
+  },
+  {
+    "voter_index": 8,
+    "vote_bin": 8,
+    "timestamp": 1795776120,
+    "support_scenario": false,
+    "address": "0x23618e81e3f5cdf7f54c3d65f7fbc0abf5b21e8f",
+    "transaction_hash": "0xf379529886719fea923e28eea2b3d891b302529fff1cd3c97f0ef10be39b8dea"
+  }
+]

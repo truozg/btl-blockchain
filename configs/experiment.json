@@ -1,7 +1,11 @@
 {
-  "windows_days": [90, 60, 180],
+  "windows_days": [180, 90, 60],
   "sizes": [20, 50, 100, 250, 500, 1000],
   "bins": 12,
+  "bins_sensitivity": [6, 24],
+  "sampling_sensitivity": ["equal_proposal"],
+  "repeats": 1000,
+  "evaluation_repeats": 1000,
   "quorum_basis_points": [2000, 1000, 3000],
   "base_repeats": 100,
   "max_repeats": 2000,

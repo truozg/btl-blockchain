@@ -1,0 +1,53 @@
+{
+  "primary_design": "w180-b12-pairs",
+  "primary_test": [
+    {
+      "stage": "test",
+      "design_id": "w180-b12-pairs",
+      "model": "M0",
+      "proposals": 6,
+      "mae": 0.11848972499526977,
+      "path_mae": 0.08696218785737979,
+      "brier_2000": 0.0,
+      "positive_labels_2000": 6.0,
+      "brier_1000": 0.0,
+      "positive_labels_1000": 6.0,
+      "brier_3000": 0.026935333333333335,
+      "positive_labels_3000": 6.0
+    },
+    {
+      "stage": "test",
+      "design_id": "w180-b12-pairs",
+      "model": "M1",
+      "proposals": 6,
+      "mae": 0.13790381158572404,
+      "path_mae": 0.09491335039481873,
+      "brier_2000": 0.0,
+      "positive_labels_2000": 6.0,
+      "brier_1000": 0.0,
+      "positive_labels_1000": 6.0,
+      "brier_3000": 0.016758833333333317,
+      "positive_labels_3000": 6.0
+    },
+    {
+      "stage": "test",
+      "design_id": "w180-b12-pairs",
+      "model": "baseline",
+      "proposals": 6,
+      "mae": 0.22532506043653502,
+      "path_mae": "",
+      "brier_2000": "",
+      "positive_labels_2000": "",
+      "brier_1000": "",
+      "positive_labels_1000": "",
+      "brier_3000": "",
+      "positive_labels_3000": ""
+    }
+  ],
+  "test_proposals": 6,
+  "bootstrap_performed": false,
+  "limitations": [
+    "Monte Carlo intervals condition on fitted parameters.",
+    "Small test set and temporal dependence limit generalization."
+  ]
+}

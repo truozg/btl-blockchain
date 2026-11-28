@@ -1,0 +1,293 @@
+{
+  "source_commit": "f3d1708ee21f84c0f075cd86351ee5a40d0f0f8f",
+  "source_repository": "https://github.com/ensdomains/docs",
+  "inclusion_rule": "Exact Snapshot proposal ID is linked from the official ENS proposal documentation. Apply to history and target before fitting. Unlinked records are retained in raw and excluded from this documented-proposal population.",
+  "included": {
+    "0x5788bf0f52ce82a1d3f7750a80f3001671ded49e4e0239dbbafd154275c78f8b": [
+      "src/pages/dao/proposals/3.1.1.mdx"
+    ],
+    "0xd7eff781be059513b5cd64d79e709abbbc653944c9a8c621dc051e7b42a405cb": [
+      "src/pages/dao/proposals/3.1.2.mdx"
+    ],
+    "0x41b3509b88e15677aa15680f48278517f794822fb9a79b9c621def53f1866be7": [
+      "src/pages/dao/proposals/3.1.3.mdx"
+    ],
+    "0x3c6b192eb2e990d74125d82ef886a1ec9e7373f4f768ed5b4adc23a03c26d649": [
+      "src/pages/dao/proposals/3.6.mdx"
+    ],
+    "0xed7bbde7c1136cbb5b9090a0abd48438c97a020b9e8a1e8f6257a46d068aa2e0": [
+      "src/pages/dao/proposals/3.7.mdx"
+    ],
+    "0x0a7bec3cd182dadbd043e77cf7a610a6e33c5228fabe407cb89c632b578b83a9": [
+      "src/pages/dao/proposals/4.4.3.mdx"
+    ],
+    "0x12a2abca291496c7e990d099240b4c995099dc0fb85767e04f22b9496e953799": [
+      "src/pages/dao/proposals/4.4.1.mdx"
+    ],
+    "0x5c0d103911aaaa64ee33fc35aa30bffd7c1ca04ac2df85fb274414732c45a6f9": [
+      "src/pages/dao/proposals/4.4.2.mdx"
+    ],
+    "0x5748982aed143f51333befbc6cc490116648b85a2b0212fdfaf3ab848932c7ae": [
+      "src/pages/dao/proposals/4.7.mdx"
+    ],
+    "0x26a5c8dec547837495707e70446d1e7cd874a91f75753c602998f6e70083a266": [
+      "src/pages/dao/proposals/4.8.mdx",
+      "src/pages/dao/proposals/5.17.1.mdx",
+      "src/pages/dao/proposals/5.17.1.mdx",
+      "src/pages/dao/proposals/5.18.mdx",
+      "src/pages/dao/proposals/5.4.1.mdx",
+      "src/pages/dao/proposals/5.4.1.mdx",
+      "src/pages/dao/proposals/5.4.2.mdx",
+      "src/pages/dao/proposals/5.5.mdx",
+      "src/pages/dao/proposals/5.9.mdx",
+      "src/pages/dao/proposals/5.9.mdx"
+    ],
+    "0x6ba81cd2997288cc49ae1b95921ec8f107e8ffb9733321d53d488e2b30710b86": [
+      "src/pages/dao/proposals/4.9.mdx"
+    ],
+    "0x8e3c8812bd52d1760eb2bbf8dc603d68860741f80d489dc051017e863151a242": [
+      "src/pages/dao/proposals/4.10.mdx"
+    ],
+    "0x456ccb438eed5d189cbe51e5e36a88d2bb4dc0c61f12f6d9e310a7ba4798d5fc": [
+      "src/pages/dao/proposals/5.16.mdx",
+      "src/pages/dao/proposals/5.3.mdx"
+    ],
+    "0xfa1fdf0cfb94eabecf613ccd6b0c3a9247c21e64047cf330c000760970a02536": [
+      "src/pages/dao/proposals/5.4.1.mdx"
+    ],
+    "0xd3437f1c9ece8a309da116be5bffaf31fa40df5361e04e43f9c913970a8746ee": [
+      "src/pages/dao/proposals/5.4.2.mdx"
+    ],
+    "0xf3a4673fe04a3ecfed4a2f066f6ced1539a5466d61630428333360b843653c54": [
+      "src/pages/dao/proposals/5.10.mdx",
+      "src/pages/dao/proposals/5.10.mdx",
+      "src/pages/dao/proposals/5.10.mdx",
+      "src/pages/dao/proposals/5.10.mdx",
+      "src/pages/dao/proposals/5.10.mdx",
+      "src/pages/dao/proposals/5.10.mdx",
+      "src/pages/dao/proposals/5.13.mdx",
+      "src/pages/dao/proposals/5.21.mdx",
+      "src/pages/dao/proposals/5.23.mdx",
+      "src/pages/dao/proposals/5.7.mdx",
+      "src/pages/dao/proposals/6.45.mdx",
+      "src/pages/dao/proposals/6.49.mdx"
+    ],
+    "0x1f328fd1fda5f3cabfdace3e521403def7ad41b0b0582e27334c135cd23c511d": [
+      "src/pages/dao/proposals/5.11.mdx",
+      "src/pages/dao/proposals/5.8.mdx",
+      "src/pages/dao/proposals/5.9.mdx"
+    ],
+    "0x66d355555c24ed0d2fed0aee89e4fe009e2925c84144c4edc707d33e7c19e554": [
+      "src/pages/dao/proposals/5.11.mdx",
+      "src/pages/dao/proposals/5.9.mdx"
+    ],
+    "0xa0b1bfadf6853b5b0d59d3c4d73c434fc6389339887d05de805361372eb17c3a": [
+      "src/pages/dao/proposals/5.10.mdx",
+      "src/pages/dao/proposals/5.13.mdx",
+      "src/pages/dao/proposals/5.21.mdx",
+      "src/pages/dao/proposals/5.23.mdx",
+      "src/pages/dao/proposals/6.45.mdx",
+      "src/pages/dao/proposals/6.49.mdx"
+    ],
+    "0xca27ce450e2a404b51d7ec7979639561dc5d8302949b3a29e4dfef2a8993f018": [
+      "src/pages/dao/proposals/5.15.mdx"
+    ],
+    "0x0f906ef744da4aace051305dff824fe7b000814f23af36f037f0dd23a1a94f98": [
+      "src/pages/dao/proposals/5.17.1.mdx"
+    ],
+    "0xfe303865510b5ef7fabee2bcbd5081afa01f276195f57e1561ff27c477459984": [
+      "src/pages/dao/proposals/5.17.2.mdx"
+    ],
+    "0xafb1325f49057dd20fabf2908531da93565172525309a0a3a914daa7f773b0c6": [
+      "src/pages/dao/proposals/5.17.3.mdx"
+    ],
+    "0x88de13f2f088390262d1d5e7db9ddff5a74d0b878fedf590a0448c32692078ba": [
+      "src/pages/dao/proposals/5.18.mdx",
+      "src/pages/dao/proposals/6.24.1.mdx",
+      "src/pages/dao/proposals/6.6.1.mdx"
+    ],
+    "0xfa54ff2b55f0495c96ec2d8645241bcff48ca6afe1f4925fb51f29c4667252df": [
+      "src/pages/dao/proposals/5.19.mdx",
+      "src/pages/dao/proposals/5.24.mdx",
+      "src/pages/dao/proposals/5.26.mdx"
+    ],
+    "0x5067725bef9cde0de0024adedb653a7a1752aefa726adf628b77048d85821a6d": [
+      "src/pages/dao/proposals/5.21.mdx",
+      "src/pages/dao/proposals/5.24.mdx"
+    ],
+    "0x085a1e40c264ffd44567b6dce889f5943e72cfa8442eaeb81819261a38f0bd0a": [
+      "src/pages/dao/proposals/5.20.mdx",
+      "src/pages/dao/proposals/6.2.mdx",
+      "src/pages/dao/proposals/6.2.mdx"
+    ],
+    "0x0cca1cf36731203e235b0e2de9041be3a16d9cdeadff6e15e1f1215c611e12ef": [
+      "src/pages/dao/proposals/6.10.mdx",
+      "src/pages/dao/proposals/6.3.mdx"
+    ],
+    "0xf0c3a2fe4bd085ea74a072cafb830aaadb4830b557a3d122eab36058a17c1860": [
+      "src/pages/dao/proposals/6.10.mdx",
+      "src/pages/dao/proposals/6.4.mdx"
+    ],
+    "0x60c95ab69a427ce263f4c3c950df8da1134e96a3e76d139c8dac366271009530": [
+      "src/pages/dao/proposals/6.10.mdx",
+      "src/pages/dao/proposals/6.5.mdx"
+    ],
+    "0x2c56d8776c8be3a824d010f94f00108716acaa31ede92cd03692e779af8a051d": [
+      "src/pages/dao/proposals/6.6.1.mdx"
+    ],
+    "0x2c07add832383dc6900077406b4241a34dc4923ba209e2d07d1a4243a18fcdef": [
+      "src/pages/dao/proposals/6.6.2.mdx"
+    ],
+    "0xa9c47b281667a85f80e0cc9be5904438c9205e123352779cbb69b0ecf583307c": [
+      "src/pages/dao/proposals/6.14.mdx"
+    ],
+    "0xf06f3ad61f9f77c8ed362dd54913cc44d030841eebebfffce4dd6605b1b0e6f3": [
+      "src/pages/dao/proposals/6.15.mdx"
+    ],
+    "0xc689edd77def6b9f6be6ca7fa1729e597c85ee12ae96e134d995a8b9fd78a21f": [
+      "src/pages/dao/proposals/6.24.1.mdx",
+      "src/pages/dao/proposals/6.29.mdx"
+    ],
+    "0x9b3f5463e52aadc35155e686f8416297b24e6c7e30cb527747e61cf17b42a5f6": [
+      "src/pages/dao/proposals/6.24.2.mdx",
+      "src/pages/dao/proposals/6.29.mdx"
+    ],
+    "0x7b603c5ada65cfcdbdfec9a33352edf731615fe96fbcc09daa7aa97b327e15ce": [
+      "src/pages/dao/proposals/6.24.3.mdx",
+      "src/pages/dao/proposals/6.29.mdx"
+    ],
+    "0xbc44d9714ee818da49c25998cabdbe745f939fef74923255c3571a00e8977e5d": [
+      "src/pages/dao/proposals/6.25.mdx"
+    ],
+    "0x8d16992852893f05b23b0e26de27c9e6b2a8de1193c991e14f81ef13cd943517": [
+      "src/pages/dao/proposals/6.26.mdx"
+    ]
+  },
+  "excluded": [
+    {
+      "id": "0x3585235855fd484251e01820c8cbf3e69174c0176496823b7b54be7a6b68b86c",
+      "title": "Q3/Q4 2023 Meta-Governance Working Group Steward Election",
+      "start": 1686387600,
+      "reason": "no exact ID link found in pinned official proposal documents"
+    },
+    {
+      "id": "0xa1a41a0a1d0588502cd8a3e0c1d0d6e0ad82b2c7af21a1a4999ff7f617a01ac9",
+      "title": "Q3/Q4 2023 ENS Ecosystem Working Group Steward Election",
+      "start": 1686387600,
+      "reason": "no exact ID link found in pinned official proposal documents"
+    },
+    {
+      "id": "0xe2435d6d84f3a1cfc49a3579a2e613a0dc59b5ede9b1d3f62328777894e845bd",
+      "title": "Q3/Q4 2023 Public Goods Working Group Steward Election",
+      "start": 1686387600,
+      "reason": "no exact ID link found in pinned official proposal documents"
+    },
+    {
+      "id": "0x5867a23b1b607344bde89a733e195ba07480cd53d490c73002725ee0e430dd40",
+      "title": "2024 Meta-Governance Working Group Steward Election",
+      "start": 1702198800,
+      "reason": "no exact ID link found in pinned official proposal documents"
+    },
+    {
+      "id": "0x6ebef8ee7169fd81bd87691e8dad852e2fa677bd52eedf0fd2da3623f489cd3d",
+      "title": "2024 Ecosystem Working Group Steward Election",
+      "start": 1702198800,
+      "reason": "no exact ID link found in pinned official proposal documents"
+    },
+    {
+      "id": "0x00bd3f6c317331cb20e8123d9423538ddde87e74d4caa54becb50ef56f999561",
+      "title": "2024  Public Goods Working Group Steward Election",
+      "start": 1702231240,
+      "reason": "no exact ID link found in pinned official proposal documents"
+    },
+    {
+      "id": "0x92af8549061a4bba3a7b6e35718458d719be0d541652044b67964504e32c16cd",
+      "title": "After a Successful DAO Vote, ENS decided to Launch the 1 Phase of the $gENS Distribution",
+      "start": 1709143134,
+      "reason": "no exact ID link found in pinned official proposal documents"
+    },
+    {
+      "id": "0x7618fde568697109bfd69d95ef83e2c23d4acdbf82e1cc541b4f4ef2f55c0e61",
+      "title": "Special Election: Meta-Governance Working Group Steward (Term 5 Vacancy)",
+      "start": 1730801482,
+      "reason": "no exact ID link found in pinned official proposal documents"
+    },
+    {
+      "id": "0xb33e76201100b32a09f8aa367ad564e910f45b845318715439fee7e4978efd6b",
+      "title": "2025 Public Goods Working Group Steward Election, Term 6",
+      "start": 1733821200,
+      "reason": "no exact ID link found in pinned official proposal documents"
+    },
+    {
+      "id": "0xd06e971e596ea5d9704372184503fdacbbe69c9ee7aa9e6af1acba4355b5954f",
+      "title": "2025 Ecosystem Working Group Steward Election, Term 6",
+      "start": 1733821200,
+      "reason": "no exact ID link found in pinned official proposal documents"
+    },
+    {
+      "id": "0xd42e261f9bf298bb5a793ee230a5f1a164db6c47e9656aaa83cf2ad4c4798832",
+      "title": "2025 Meta-Governance Working Group Steward Election, Term 6",
+      "start": 1733821200,
+      "reason": "no exact ID link found in pinned official proposal documents"
+    },
+    {
+      "id": "0x98c65ac02f738ddb430fcd723ea5852a45168550b3daf20f75d5d508ecf28aa1",
+      "title": "[EP 6.10] [Social] Select providers for Service Provider Program Season II",
+      "start": 1746658412,
+      "reason": "no exact ID link found in pinned official proposal documents"
+    }
+  ],
+  "source_files_sha256": {
+    "src/pages/dao/proposals/3.1.1.mdx": "17905fb7c81a239a15ee8d851c5aac10f71a3a4f59e8ec978673f6d860f01ed0",
+    "src/pages/dao/proposals/3.1.2.mdx": "950f85e744ffc3a22c8265ab591e361313fed5ecc22e78c1e3a17df67840363a",
+    "src/pages/dao/proposals/3.1.3.mdx": "a478d25d699b16e42e12158f912fe1b96652643c5ed17d0c50ff3c656e2fa2dc",
+    "src/pages/dao/proposals/3.6.mdx": "f21d8c44693bfe1c099561a07e74ae79620cef077e6bc59b1c05586be23b22bc",
+    "src/pages/dao/proposals/3.7.mdx": "b0e028a9e27b9d8af5e17c52f3c5d6a7aa9b4ad22943c663c384af89fd80d242",
+    "src/pages/dao/proposals/4.10.mdx": "bde6f255d766e216cb6cdc283b76cea1faf537ead6027e4dbcfb9bb293867fad",
+    "src/pages/dao/proposals/4.4.1.mdx": "694fe8a2415bb0873904f354c54448a505a98f06474941febf265f292ff22a7f",
+    "src/pages/dao/proposals/4.4.2.mdx": "a0c315bbb1818b2d717667bb5c0c22b410e4ab24d792a7c72e6da78d293ea884",
+    "src/pages/dao/proposals/4.4.3.mdx": "7da06272d5b88e02e0f26fb4c912801fbb691c6cd4011dbaee02ba71be7317ed",
+    "src/pages/dao/proposals/4.7.mdx": "b05b5f06054030dd50cff6879cfe64d56a2219a743f0c5ef0f897e776a80cff0",
+    "src/pages/dao/proposals/4.8.mdx": "b39360445b2d7ab160644f715ddc09d2115f0a189327caf7c3c736b4e4c75d7c",
+    "src/pages/dao/proposals/4.9.mdx": "f57e4cc60b437f3c99d571fc171494261dabd18ac289408911f575a9042611d0",
+    "src/pages/dao/proposals/5.10.mdx": "a006d5bb6f49f5daf11f6a4cdcd981f02df5b76d9a854d392fb82ec16bf28034",
+    "src/pages/dao/proposals/5.11.mdx": "102c9204c1ce35379fa95494fe5904307376d87cd2be025e3ff459d7eea4b12f",
+    "src/pages/dao/proposals/5.13.mdx": "fbbfa9b6f8749bf29e224dc7d7fd7fa0d8d745623cbd63b968f9fbfc3c8c169f",
+    "src/pages/dao/proposals/5.15.mdx": "6def5709601cbe46c26a162080bea62bf1ed9db663442eb81c978eb9d5b5230b",
+    "src/pages/dao/proposals/5.16.mdx": "4492cdd30f4ae972fbc56c4c5818159ae82b3b40c097423786c83888b637da91",
+    "src/pages/dao/proposals/5.17.1.mdx": "f14c451dafb09dcee14c6b6b49392cccb2f6ba1c538668bd0ed93c786905bd01",
+    "src/pages/dao/proposals/5.17.2.mdx": "31c6cadd7b33f740df4696d4cc75224f97d9baa1ee5f4bc2cc3b1be4dae3a5cc",
+    "src/pages/dao/proposals/5.17.3.mdx": "29f3d65ba14fb5a84274df8bbf36ad0c9c2497c031de95db7f1da3403b0773bc",
+    "src/pages/dao/proposals/5.18.mdx": "a7622a940f435b455bcdfb30f8817cb76548fcc6ffbfbcef31bfd6246c69dce3",
+    "src/pages/dao/proposals/5.19.mdx": "4d508da449650fcf606b1d712b71d38e686b2efa4fcad4bcd01440cd1ead6f43",
+    "src/pages/dao/proposals/5.20.mdx": "7e28afec798d2fa46b1fa64c2e77d0a852b62c8eaa9c6a2be4f2ba814329a527",
+    "src/pages/dao/proposals/5.21.mdx": "17f2ae985f565f6000b9d1ec4112d99fbee1d41422cd4b0f537e3b95fec10f57",
+    "src/pages/dao/proposals/5.23.mdx": "07eceb6baebda13de9958c2a13e4c931eaeb31796cd0b917d3d588c5028aa46b",
+    "src/pages/dao/proposals/5.24.mdx": "2b9d33a36083b285d044d5598bbf4ee151f270735a2109bc8f81c2c151ad9ef0",
+    "src/pages/dao/proposals/5.26.mdx": "aeaea74eff2be43a4127bb66cc2526ea7d35b98138a1f39608edaf40329efdbb",
+    "src/pages/dao/proposals/5.3.mdx": "3e599039edaa7dc05324c44f9d19f559786cd986710753461816c398a2938bb5",
+    "src/pages/dao/proposals/5.4.1.mdx": "bb79734f37b5a8c1c8347075b9ca1b10dc6beb895a7c0090c27dd9c87b201ba9",
+    "src/pages/dao/proposals/5.4.2.mdx": "dae496366f57a6b8dd02aa71839365500568b4f6dab3d1a05cc0c92c65e34b2c",
+    "src/pages/dao/proposals/5.5.mdx": "1603bb38d41893c47a2650cc527b271d39b622c97fb391da7b4f46a04a1eb588",
+    "src/pages/dao/proposals/5.7.mdx": "ef1bb9ff47a7c0c259d08dc72891c8854930e1347e8d7f57f98e5ac5d95fdce9",
+    "src/pages/dao/proposals/5.8.mdx": "c4e76857d2b265a4d0a3ad6b300e96eb25f9e670da9428035b4fe194ff85515a",
+    "src/pages/dao/proposals/5.9.mdx": "292c4e2157645b27e8316ce2972c19971295f94b364fa5f9e20318b572a590fe",
+    "src/pages/dao/proposals/6.10.mdx": "a464b530d1c2919f67a481d8ece2ad8ddb7b78eac0458358f2b06b448ed02425",
+    "src/pages/dao/proposals/6.14.mdx": "da5ec227c316971be47747c7da06620213586401a1df05adb0f7bb94b751246c",
+    "src/pages/dao/proposals/6.15.mdx": "e5c27595cd59403cb0ce9a91b9766370110d16eaa8b3b6f7dc882912886e6fa9",
+    "src/pages/dao/proposals/6.2.mdx": "9a524998795c66b2558cf8fee0d275fe08004f14c90f171a50cd8b31e473022b",
+    "src/pages/dao/proposals/6.24.1.mdx": "73b1e8488c9808ce667616bc4034c31560ae9dd422d89dffb2c8401a1aed5a6b",
+    "src/pages/dao/proposals/6.24.2.mdx": "996c600d9200de1073f846b18341e374154a4998eb181e74962396951139853c",
+    "src/pages/dao/proposals/6.24.3.mdx": "a58575f0122978f68e466bd3903609b82449d0dafc5f66d1caf69edda8d19915",
+    "src/pages/dao/proposals/6.25.mdx": "1408a9e98ec6fe29a2f36aaf39b20f5628e356eef09df0ab3dd33550db5e9bac",
+    "src/pages/dao/proposals/6.26.mdx": "adbe1ec2a5415b46172387c0795a855ec6343ab6bb58e21b55518b579355ea26",
+    "src/pages/dao/proposals/6.29.mdx": "6b9ce7f95fd9c6504937519c15295f3a0095cd01d532395d7a8afc8cd71ac8a0",
+    "src/pages/dao/proposals/6.3.mdx": "ecf087397b92cfc4ccb20ec249158f99f068cacd2575916b8e91e9e55b721bf6",
+    "src/pages/dao/proposals/6.4.mdx": "62ee40f22b7386de0d6ecb0175e6c0f87d213813c9008c340c62c0f990919d7a",
+    "src/pages/dao/proposals/6.45.mdx": "caca648d02eaabfbe3209df965632bde06659b0ce5a1b505e9c63bb9d361398f",
+    "src/pages/dao/proposals/6.49.mdx": "01c455d25ee57728fcf6c336de20b3b67eb7a15d9928bb9fae30f2b788aaa14a",
+    "src/pages/dao/proposals/6.5.mdx": "53d483daa0f8d2dd651f527fe7e8cc900a0be1bc45f08dc4d198ac0c5bfb42d2",
+    "src/pages/dao/proposals/6.6.1.mdx": "7bb913084820ee18cc1b0b37bad4ac43aa8e5ab41a41c5779b1e740a769790c1",
+    "src/pages/dao/proposals/6.6.2.mdx": "4c5cefc3ccaa9e6ea81562d49bc50f45289fb179939c7129611a01712e6ec3b0"
+  }
+}

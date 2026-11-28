@@ -18,7 +18,7 @@ PROPOSALS = """
 query Proposals($first: Int!, $skip: Int!, $where: ProposalWhere!) {
   proposals(first: $first, skip: $skip, where: $where,
             orderBy: "start", orderDirection: asc) {
-    id title start end created state type choices votes scores scores_state privacy
+    id title author start end created state type choices votes scores scores_state privacy
     space { id }
   }
 }
@@ -36,6 +36,10 @@ query Votes($first: Int!, $skip: Int!, $where: VoteWhere!) {
 class PilotError(Exception):
     """The requested slice could not be verified."""
 
+    def __init__(self, message, retryable=False):
+        super().__init__(message)
+        self.retryable = retryable
+
 
 class Snapshot:
     def __init__(self, directory):
@@ -44,6 +48,15 @@ class Snapshot:
         self.last_started = float("-inf")
 
     def request(self, field, query, variables):
+        for attempt in range(3):
+            try:
+                return self._request_once(field, query, variables)
+            except PilotError as error:
+                if not error.retryable or attempt == 2:
+                    raise
+                time.sleep(2 ** (attempt + 1))
+
+    def _request_once(self, field, query, variables):
         self.sequence += 1
         prefix = self.directory / f"{self.sequence:05d}-{field}"
         request = {"query": query, "variables": variables}
@@ -89,10 +102,14 @@ class Snapshot:
             "rows": len(rows) if isinstance(rows, list) else None,
             "error": problem,
         }
-        with (self.directory / "requests.jsonl").open("a", encoding="utf-8") as log:
+        # Failed attempts retain their bytes and log without entering the complete
+        # manifest consumed by data.read_raw. Only successful responses feed it.
+        log_name = "attempts.jsonl" if problem else "requests.jsonl"
+        with (self.directory / log_name).open("a", encoding="utf-8") as log:
             log.write(json.dumps(record) + "\n")
         if problem:
-            raise PilotError(problem)
+            transient = bool(result.returncode) or result.stdout in {"429", "500", "502", "503", "504"}
+            raise PilotError(problem, retryable=transient)
         return rows
 
     def pages(self, field, query, where, time_key):

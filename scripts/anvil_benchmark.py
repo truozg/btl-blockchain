@@ -8,7 +8,9 @@ import http.client
 import json
 from pathlib import Path
 import statistics
+import socket
 import subprocess
+import sys
 import time
 
 SIZES = (20, 50, 100, 250, 500, 1000)
@@ -61,6 +63,38 @@ def calldata(cast, signature, *args, encode=False):
                                    text=True).strip()
 
 
+def encode_members(members, basis_points):
+    """ABI constructor arguments (address[],uint16) without an OS-sized CLI string."""
+    if not 0 < basis_points <= 10000:
+        raise ValueError('Invalid quorum basis points')
+    words = [64, basis_points, len(members)]
+    words.extend(int(address, 16) for address in members)
+    return '0x' + ''.join(f'{value:064x}' for value in words)
+
+
+def wait_rpc(port, process):
+    """Each failed HTTP connection is closed before the next startup probe."""
+    for _ in range(100):
+        if process.poll() is not None:
+            raise RuntimeError('Anvil exited before startup')
+        rpc = RPC(port)
+        try:
+            rpc.call('eth_chainId')
+            return rpc
+        except (ConnectionError, OSError):
+            rpc.conn.close()
+            time.sleep(.05)
+    raise RuntimeError('Anvil did not become ready')
+
+
+def ensure_port_available(port):
+    with socket.socket() as probe:
+        try:
+            probe.bind(('127.0.0.1', port))
+        except OSError as error:
+            raise RuntimeError('Local port unavailable') from error
+
+
 def python_result(ballots, n):
     yes = sum(ballots)
     no = len(ballots) - yes
@@ -86,8 +120,7 @@ def benchmark(rpc, cast, artifact, directory):
 
         for n in SIZES:
             members = accounts[:n]
-            encoded = calldata(cast, "f(address[],uint16)", f"[{','.join(members)}]",
-                               QUORUM_BP, encode=True)
+            encoded = encode_members(members, QUORUM_BP)
             deploy = rpc.transact(members[0], bytecode + encoded[2:])
             address = deploy["contractAddress"]
             gas_deploy = record(n, None, "deploy", deploy)
@@ -146,33 +179,18 @@ def main():
     args.out.mkdir(parents=True, exist_ok=False)
     tools = args.tools.resolve()
     artifact = json.loads(Path("chain/out/DaoVote.sol/DaoVote.json").read_text())
-    # Reject a port already serving an RPC so writes only target the process we start.
-    with closing(http.client.HTTPConnection("127.0.0.1", args.port, timeout=1)) as connection:
-        try:
-            connection.connect()
-        except ConnectionRefusedError:
-            pass
-        else:
-            raise RuntimeError("Local port already in use")
+    # Binding tests availability without depending on firewall refusal behavior.
+    ensure_port_available(args.port)
     anvil = subprocess.Popen(
         [str(tools / "anvil"), "--host", "127.0.0.1", "--port", str(args.port),
          "--accounts", str(max(SIZES)), "--hardfork", "prague", "--timestamp",
          str(INITIAL_TIMESTAMP), "--chain-id", "31337", "--silent"],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        creationflags=subprocess.CREATE_NO_WINDOW if sys.platform == 'win32' else 0,
     )
+    rpc = None
     try:
-        for _ in range(100):
-            if anvil.poll() is not None:
-                raise RuntimeError("Anvil exited before benchmark startup")
-            rpc = RPC(args.port)
-            try:
-                rpc.call("eth_chainId")
-            except ConnectionRefusedError:
-                time.sleep(0.05)
-            else:
-                break
-        else:
-            raise RuntimeError("Anvil did not become ready")
+        rpc = wait_rpc(args.port, anvil)
         count = benchmark(rpc, tools / "cast", artifact, args.out)
         manifest = {
             "classification": {"inputs": "SCENARIO", "receipts": "OBSERVED (local Anvil)",
@@ -187,6 +205,8 @@ def main():
         }
         (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     finally:
+        if rpc is not None:
+            rpc.conn.close()
         anvil.terminate()
         try:
             anvil.wait(timeout=5)

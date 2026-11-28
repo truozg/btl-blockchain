@@ -1,24 +1,25 @@
-# Demo và câu hỏi phản biện
+# Demo và câu hỏi phản biện hiện hành
 
-## Demo tái lập
+Cập nhật 28/11/2026. Hướng dẫn này áp dụng cho ENS.
 
-1. Mở từ điển dữ liệu, trình bày một truy vấn thí điểm và nhật ký HTTP. Tại phiên có mạng, chạy lại theo README và chỉ hiển thị bản ghi thực nhận.
-2. Chạy unit test Python. Minh họa cách loại proposal còn mở khỏi tập lịch sử, nguy cơ rò rỉ thời gian và cách dùng F(t−1).
-3. Chạy Forge và benchmark Anvil theo README. Chọn N và nối mã giao dịch trong CSV tới receipt. Đọc gasUsed ở dạng hex và đổi sang hệ thập phân.
-4. Mở biểu đồ Gas. So sánh chi phí đăng ký thành viên, chi phí mỗi phiếu và tổng Gas theo kịch bản. Nêu hardfork Prague cùng tỷ lệ bỏ phiếu đã thử.
-5. Nếu có lượt ABM xác thực, đọc tập test và các kịch bản từ manifest, kể cả lần không đạt ngưỡng. Nếu quyền mạng còn chặn, trình bày trạng thái và phương pháp đang chờ đầu vào.
+## Demo
 
-## Câu hỏi phản biện
+1. Chạy `.venv/Scripts/python.exe scripts/demo.py`. M1/W180/N20/12 bước cho 5 phiếu, ngưỡng 20% cần 4 phiếu.
+2. Chạy replay theo README vào thư mục mới. comparison.json ghi Python và Solidity khớp: 3 đồng ý, 2 phản đối, đã chốt và thông qua. Yes/no là kịch bản riêng.
+3. Vẽ biểu đồ theo README và mở abm-sensitivity-m1.png. M1 tại N1000 có trung bình 23,86% với W180, 48,72% với W90, 54,14% với W60. Đổi W đổi H và hồ sơ hoạt động.
+4. Đọc deliverables/research/evaluation/metrics.csv: MAE test baseline 22,53; M0 11,85; M1 13,79 điểm phần trăm. Giữ M1 đã chọn trên validation.
 
-| Câu hỏi | Trả lời ngắn |
-|---|---|
-| Địa chỉ trong 90 ngày đo gì? | Quy mô hoạt động trước đề xuất. Một địa chỉ là định danh kỹ thuật. Danh sách đủ điều kiện biểu quyết cần dữ liệu thêm. |
-| Vì sao mẫu số không là số ví vừa bỏ phiếu? | Khi đó tỷ lệ sẽ bằng 100% theo định nghĩa. Mẫu số cần xác định trước khi đề xuất bắt đầu. |
-| Có hàng nghìn địa chỉ là đủ cỡ mẫu? | Cần xét số đề xuất và nhóm thời gian độc lập. Các hàng cùng một đề xuất chia sẻ bối cảnh. |
-| Vì sao timestamp có thể lệch? | Snapshot cho phép ghi đè phiếu trong kỳ, làm mất thời gian tham gia lần đầu trong bản ghi hiện hành. |
-| M1 tốt hơn M0 có chứng minh tác động xã hội? | Chỉ cho thấy tín hiệu tích lũy hữu ích khi dự báo trong mẫu. Các yếu tố chung của đề xuất có thể tạo tương quan tương tự. |
-| Quy mô tăng buộc hiệu quả giảm? | M0 có thể giữ trung bình và thu hẹp độ phân tán khi các quyết định độc lập cùng phân bố. Chiều thay đổi phải được kiểm tra. |
-| Lần không đạt ngưỡng được tính thế nào? | Giữ trong mẫu số xác suất. Dùng thời điểm hết hạn cho trung bình thời gian giới hạn và lưu cờ không đạt. |
-| Vì sao phiếu đầu có thể đắt hơn? | Chuyển bộ đếm từ 0 có chi phí lưu trữ khác với cập nhật giá trị đã có. Đối chiếu thứ tự receipt trước khi kết luận. |
-| Gas có phải phí tiền thật? | Gas là lượng tài nguyên tính toán. Phí còn phụ thuộc giá Gas. Kịch bản chạy trên Anvil cục bộ. |
-| Demo xác nhận điều gì? | Quy tắc một địa chỉ một phiếu cho cùng kết quả giữa Python và Solidity trên các vector đã thử. |
+## Câu hỏi khi bảo vệ
+
+- N đo gì? Số tác nhân đại diện địa chỉ từng hoạt động theo H, không phải số người duy nhất hay toàn bộ thành viên DAO.
+- Vì sao W180? W90 có 5 H rỗng, W180 không có trong mẫu chính. Chọn trước fit, giữ W90/60 làm độ nhạy.
+- Nhóm đông luôn tốt hơn? Chỉ giảm dao động của tỷ lệ trong luật cố định. Chưa đo chất lượng quyết định hay quy mô tối ưu.
+- 24% áp dụng chung? Không. Mức và chiều của một ngưỡng cụ thể nhạy với cách định nghĩa lịch sử.
+- M1 chứng minh hiệu ứng đám đông? Chưa; đây là tín hiệu dự báo, có thể phản ánh bối cảnh đề xuất.
+- Brier bằng 0 có hoàn hảo? Không. Cả 6 test cùng đạt các ngưỡng, chưa kiểm được nhận diện trường hợp không đạt.
+- Khoảng mô phỏng có chắc chắn ngoài đời? Không; điều kiện trên hệ số fit, chưa gồm đầy đủ bất định hệ số/dữ liệu.
+- N nào ngoại suy? Train chính 150–1392; N20/50/100 ngoại suy về nhóm nhỏ.
+- 0/1000 có bất khả thi? Không; cận trên Wilson 95% khoảng 0,38%.
+- Blockchain xác nhận gì? Logic EVM và sự nhất quán khi phát lại local; không xác nhận mô hình hành vi hoặc mạng nhiều node.
+
+Tạo kịch bản bằng scripts/build_presentation_script.py. Ngân sách 5 phút gồm chuyển slide, cần bấm giờ diễn tập.

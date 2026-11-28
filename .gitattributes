@@ -1,0 +1,12 @@
+# Research evidence uses byte-level checksums. Preserve those exact bytes.
+.gitattributes text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+deliverables/research/** -text
+deliverables/research-gnosis-space-audit/** -text
+deliverables/anvil/** -text
+docs/ens-proposal-review.json -text
+docs/ens-data-selection.json -text
