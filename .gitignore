@@ -6,3 +6,6 @@ chain/out/
 chain/cache/
 chain/broadcast/
 .chart-data-*/
+*.doc
+*.docx
+*.pptx
