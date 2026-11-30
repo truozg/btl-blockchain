@@ -280,4 +280,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit('Historical stage-one builder is disabled. Use scripts/build_research_report.py for the current verified study; see README.md for the current slides.')

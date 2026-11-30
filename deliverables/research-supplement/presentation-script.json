@@ -1,0 +1,72 @@
+{
+  "members": [
+    [
+      "Bùi Duy Mạnh",
+      "B23DCTC061"
+    ],
+    [
+      "Bùi Văn Trường",
+      "B23DCTC113"
+    ],
+    [
+      "Nguyễn Tùng Dương",
+      "B23DCTC025"
+    ]
+  ],
+  "sections": [
+    {
+      "title": "Mô tả và giới thiệu bài toán",
+      "time": "0:00–0:30",
+      "seconds": 30,
+      "speech": "Thưa thầy cô, nhóm em nghiên cứu ảnh hưởng của quy mô DAO bằng mô phỏng ABM. Có thể hình dung DAO là một cộng đồng cùng biểu quyết để ra quyết định. Khi cộng đồng tăng từ hai mươi lên một nghìn thành viên, việc tham gia có ổn định hơn không? Đó là câu hỏi của bài. Nhóm tập trung vào tỷ lệ địa chỉ quay lại biểu quyết, chưa đánh giá chất lượng quyết định."
+    },
+    {
+      "title": "Giới thiệu thành viên",
+      "time": "0:30–0:40",
+      "seconds": 10,
+      "speech": "Nhóm thực hiện gồm Bùi Duy Mạnh, Bùi Văn Trường và Nguyễn Tùng Dương. Mã sinh viên của từng thành viên được ghi trên slide."
+    },
+    {
+      "title": "Phương pháp sử dụng",
+      "time": "0:40–1:40",
+      "seconds": 60,
+      "speech": "Để trả lời câu hỏi, nhóm dùng ABM: mô phỏng quyết định của từng tác nhân rồi tổng hợp thành kết quả của cả nhóm. Mỗi tác nhân đại diện một địa chỉ từng hoạt động. Nếu địa chỉ đã tham gia ba trong bốn đề xuất lịch sử, mức hoạt động của nó là không phẩy bảy lăm. Đây là đầu vào để tính xác suất, không phải xác suất được gán sẵn. Một lượt bắt đầu khi chưa ai bỏ phiếu, chia thành mười hai bước và mỗi địa chỉ chỉ tham gia một lần. M0 dùng mức hoạt động và thời điểm; M1 thêm tỷ lệ đã tham gia ở bước trước. Nhóm đối chiếu đề xuất ENS với tài liệu chính thức, dùng lịch sử một trăm tám mươi ngày và chia hai mươi bảy đề xuất theo thời gian: mười sáu để học, năm để chọn, sáu để kiểm tra. Sau đó, nhóm giữ nguyên luật, thay số tác nhân và chạy một nghìn lần mỗi cấu hình."
+    },
+    {
+      "title": "Triển khai Blockchain",
+      "time": "1:40–2:15",
+      "seconds": 35,
+      "speech": "Phần Blockchain nối tiếp mô phỏng. Python tạo danh sách ai tham gia và ở bước nào; script chuyển danh sách đó thành giao dịch gửi tới hợp đồng Solidity trên Anvil, một mạng Ethereum local. Hợp đồng kiểm tư cách thành viên, chặn phiếu trùng và áp dụng thời hạn cùng ngưỡng. Lượt demo có hai mươi thành viên, cần bốn phiếu và nhận được năm phiếu. Kịch bản phụ gán ba đồng ý, hai phản đối nên đề xuất được thông qua sau khi chốt. ABM chỉ sinh sự tham gia; ý kiến đồng ý hay phản đối được đặt riêng."
+    },
+    {
+      "title": "Những vấn đề khi dùng AI",
+      "time": "2:15–2:35",
+      "seconds": 20,
+      "speech": "Quá trình dùng AI cho thấy dữ liệu và giả định vẫn cần được kiểm lại. Mẫu thăm dò có tiêu đề quảng bá lặp lại, nên mẫu chính được đối chiếu với tài liệu ENS. Lịch sử chín mươi ngày còn tạo ra năm tập tác nhân rỗng. Project chọn một trăm tám mươi ngày trước khi học, đồng thời giữ các cửa sổ ngắn để kiểm độ nhạy."
+    },
+    {
+      "title": "Điểm vượt yêu cầu",
+      "time": "2:35–2:50",
+      "seconds": 15,
+      "speech": "Điểm bổ sung là cùng một kịch bản được tính bằng Python và thực thi trên Anvil rồi đối chiếu tự động. Hai phía cùng ghi nhận năm phiếu và cùng kết quả. Biên nhận giao dịch được lưu để kiểm lại, giúp nối mô phỏng với việc thực thi luật hợp đồng."
+    },
+    {
+      "title": "Kết quả và thảo luận",
+      "time": "2:50–3:50",
+      "seconds": 60,
+      "speech": "Với cấu hình chính M1 và lịch sử một trăm tám mươi ngày, tỷ lệ trung bình vẫn quanh hai mươi bốn phần trăm khi quy mô tăng từ hai mươi lên một nghìn. Độ dao động giảm từ mười phẩy hai chín xuống một phẩy bốn ba điểm phần trăm. Nghĩa là tỷ lệ tham gia ổn định hơn trong luật đang xét. Ngưỡng hai mươi phần trăm nằm dưới mức điển hình nên khả năng đạt tăng từ sáu mươi chín phẩy chín lên chín mươi chín phẩy bảy phần trăm. Ngược lại, ngưỡng ba mươi phần trăm nằm phía trên: nhóm nhỏ có ba mươi hai phẩy chín phần trăm lượt đạt, còn nhóm lớn không có lượt đạt trong một nghìn lần. Kết quả tập trung quanh hai mươi bốn phần trăm nên ít rơi xuống thấp, nhưng cũng ít vọt lên cao. Về dự báo, M1 được chọn trên tập lựa chọn, nhưng M0 có sai số thấp hơn trên sáu đề xuất kiểm tra cuối. Vì vậy nhóm chưa khẳng định M1 luôn tốt hơn."
+    },
+    {
+      "title": "Độ nhạy và giới hạn",
+      "time": "3:50–4:35",
+      "seconds": 45,
+      "speech": "Một điểm quan trọng là mức hai mươi bốn phần trăm không áp dụng chung. Cũng tại một nghìn tác nhân, M1 cho trung bình khoảng bốn mươi chín phần trăm khi dùng lịch sử chín mươi ngày và năm mươi tư phần trăm với sáu mươi ngày. Đổi cửa sổ làm đổi tập địa chỉ và đặc điểm hoạt động. Khi mức điển hình nằm trên ba mươi phần trăm, ngưỡng này lại dễ đạt hơn. Các khoảng mô phỏng cũng mới xét ngẫu nhiên khi chạy, chưa bao gồm đầy đủ sự không chắc chắn của hệ số đã học. Sáu đề xuất kiểm tra đều đạt các ngưỡng, nên chưa đánh giá được khả năng nhận diện trường hợp không đạt."
+    },
+    {
+      "title": "Kết luận",
+      "time": "4:35–5:00",
+      "seconds": 25,
+      "speech": "Nhóm kết luận rằng trong luật hành vi và phân bố hoạt động cố định, tăng quy mô giúp giảm dao động của tỷ lệ tham gia. Khả năng đạt ngưỡng phụ thuộc ngưỡng so với mức tham gia điển hình, còn con số cụ thể nhạy với cách xác định lịch sử. Bài chưa chứng minh tác động nhân quả lên DAO thực tế hoặc tìm quy mô tối ưu. Hướng tiếp theo là bổ sung dữ liệu và nghiên cứu cơ chế khuyến khích tham gia. Nhóm em xin cảm ơn thầy cô."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "checked_at_utc": "2026-11-27T17:46:15.733717+00:00",
+  "python": {
+    "command": ".venv/Scripts/python.exe -m unittest discover -s tests -v",
+    "passed": 48,
+    "failed": 0
+  },
+  "solidity": {
+    "command": ".tools/bin/forge.exe test --root chain --offline --use .tools/solc.exe -vv",
+    "passed": 9,
+    "failed": 0,
+    "fuzz_runs": 256
+  },
+  "replay": {
+    "evidence": ".tools/execution/audit-replay-20261128/comparison.json",
+    "evidence_sha256": "3b3a55efd7a2183fab8e962c571008ae209c8499cc875f400096f96a83809a45",
+    "match": true,
+    "vote_count": 5,
+    "results": [
+      3,
+      2,
+      1,
+      1,
+      1
+    ],
+    "note": "Replay executed during this revision audit; ABM and contract implementation unchanged afterwards."
+  },
+  "frozen_package": {
+    "verified_files": 35,
+    "run_and_processed_verified": true,
+    "git_blob_integrity_test": "passed in Python suite"
+  },
+  "presentation": {
+    "slides": 9,
+    "charts": 3,
+    "members_verified": 3,
+    "speaker_notes_match_script": 9,
+    "native_package_status": "pass",
+    "structural_findings": 0,
+    "layout_findings": 0,
+    "inherited_template_geometry_warnings": 33,
+    "sha256": "dfccf4116dac6ad2f80f7cb74e7e43337cced2562343c082cb4e91f23f7d6ba0",
+    "visual_review": "All nine locally rendered slides inspected; slide 4 caption spacing corrected and rendered again.",
+    "native_powerpoint_execution_tested": false
+  },
+  "documents": {
+    "speaking_script_pages": 5,
+    "report_pages": 9,
+    "guide_pages": 3,
+    "rendering": "Microsoft Word PDF export, PNG render with PDFium",
+    "visual_review": "Every page inspected; report sensitivity section repaginated to avoid sparse overflow page."
+  },
+  "talk": {
+    "budget_seconds": 300,
+    "spoken_whitespace_units": 902,
+    "human_delivery_timed": false
+  },
+  "independent_review": {
+    "result": "No material scientific or implementation findings; metadata parent-directory creation minor issue fixed."
+  },
+  "limitations": [
+    "No additional ABM fit or run; supplemental analysis uses the frozen ENS run.",
+    "Confidence intervals condition on fitted coefficients.",
+    "Local Anvil validation does not test distributed consensus or a public testnet."
+  ]
+}

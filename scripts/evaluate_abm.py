@@ -25,8 +25,25 @@ def paired_sd_contrast(low, high):
     return float(high.std(ddof=1) - low.std(ddof=1)), float(se)
 
 
+def paired_replications(group, n_low, n_high, repeats):
+    """Require complete fixed samples; never truncate outcome-dependent runs."""
+    if not isinstance(repeats, int) or isinstance(repeats, bool) or repeats < 3:
+        raise ValueError('Size contrasts require at least three fixed repetitions; adaptive runs are unsupported')
+    expected = set(range(repeats))
+    samples = [group[group.n == n].copy() for n in (n_low, n_high)]
+    for sample in samples:
+        if len(sample) != repeats or sample.replicate.duplicated().any() or set(sample.replicate) != expected:
+            raise ValueError('Size contrasts require complete fixed repetition IDs for both sizes')
+    return samples[0].merge(samples[1], on='replicate', suffixes=('_low', '_high'),
+                            validate='one_to_one').sort_values('replicate')
+
+
 def evaluate(run, out):
     manifest = verify_run(run)
+    reps = pd.read_csv(run / 'replications.csv.gz')
+    n_low, n_high = min(manifest['config']['sizes']), max(manifest['config']['sizes'])
+    pairs = [(key, paired_replications(group, n_low, n_high, manifest['config'].get('repeats')))
+             for key, group in reps.groupby(['design_id', 'model', 'threshold_bp'])]
     frames = []
     for stage in ('validation', 'test'):
         data = pd.read_csv(run / f'{stage}.csv')
@@ -44,11 +61,8 @@ def evaluate(run, out):
     out.mkdir(parents=True, exist_ok=False)
     metrics = pd.DataFrame(frames)
     metrics.to_csv(out / 'metrics.csv', index=False)
-    reps = pd.read_csv(run / 'replications.csv.gz')
-    n_low, n_high = min(manifest['config']['sizes']), max(manifest['config']['sizes'])
     contrasts = []
-    for (design, model, bp), group in reps.groupby(['design_id', 'model', 'threshold_bp']):
-        pair = group[group.n == n_low].merge(group[group.n == n_high], on='replicate', suffixes=('_low', '_high'), validate='one_to_one')
+    for (design, model, bp), pair in pairs:
         for metric in ('turnout', 'reached'):
             diff = pair[f'{metric}_high'] - pair[f'{metric}_low']
             se = float(diff.std(ddof=1) / np.sqrt(len(diff)))

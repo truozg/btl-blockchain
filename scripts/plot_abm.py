@@ -101,18 +101,27 @@ def main():
     ax.legend()
     fig.savefig(args.out / 'abm-validation.png', dpi=180)
     plt.close(fig)
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4), layout='constrained')
-    for design, group in data[(data.model == 'M0') & (data.threshold_bp == config['quorum_basis_points'][0])].groupby('design_id'):
-        group = group.sort_values('n')
-        axes[0].plot(group.n, group.mean_turnout, 'o-', label=design)
-        axes[1].plot(group.n, group.sd_turnout, 'o-', label=design)
-    axes[0].set(ylabel='Tỷ lệ tham gia trung bình', title='Độ nhạy của mức trung bình')
-    axes[1].set(ylabel='SD tỷ lệ tham gia', title='Độ nhạy của độ dao động')
-    for ax in axes:
-        ax.set(xlabel='Số tác nhân N', xscale='log')
-    axes[0].legend(fontsize=7)
-    fig.savefig(args.out / 'abm-sensitivity.png', dpi=180)
-    plt.close(fig)
+    draw_sensitivity(data, config, args.out)
+
+
+def draw_sensitivity(data, config, out):
+    """Show both models explicitly instead of substituting M0 for the main M1."""
+    for model in ('M0', 'M1'):
+        fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.5), layout='constrained')
+        for design, group in data[(data.model == model) & (data.threshold_bp == config['quorum_basis_points'][0])].groupby('design_id'):
+            group = group.sort_values('n')
+            axes[0].plot(group.n, group.mean_turnout, 'o-', label=design)
+            axes[1].plot(group.n, group.sd_turnout, 'o-', label=design)
+        axes[0].set(ylabel='Tỷ lệ tham gia trung bình', title=f'{model}: độ nhạy mức trung bình')
+        axes[1].set(ylabel='SD tỷ lệ tham gia', title=f'{model}: độ nhạy độ dao động')
+        for ax in axes:
+            ax.set(xlabel='Số tác nhân N', xscale='log')
+            ax.grid(alpha=.2)
+        axes[0].legend(fontsize=7)
+        fig.savefig(out / f'abm-sensitivity-{model.lower()}.png', dpi=180)
+        if model == 'M0':
+            fig.savefig(out / 'abm-sensitivity.png', dpi=180)
+        plt.close(fig)
 
 
 if __name__ == "__main__":

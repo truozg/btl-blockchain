@@ -1,6 +1,6 @@
 # Từ điển dữ liệu thí điểm
 
-Các trường dưới đây đến từ schema công khai đã kiểm. Nội dung của từng bản ghi giai đoạn 2024–2025 còn **UNVERIFIED**.
+Các trường dưới đây đến từ schema công khai đã kiểm. Bộ ENS hiện hành đã được thu, đối chiếu và đóng gói trong deliverables/research; xem docs/kiem-chung-nguon.md. Các giới hạn trường dữ liệu bên dưới vẫn áp dụng.
 
 | Đối tượng và trường Snapshot | Định nghĩa và kiểm tra |
 |---|---|

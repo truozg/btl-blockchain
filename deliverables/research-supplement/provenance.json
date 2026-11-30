@@ -1,0 +1,49 @@
+{
+  "recorded_at_utc": "2026-11-27T17:46:16.299900+00:00",
+  "git_head": "f5f7bdd744f0501a18cb054a33d9d7fd2d7dc284",
+  "working_tree_changes": true,
+  "purpose": "Supplemental evaluation, M1 sensitivity and revised communication; no ABM rerun or new fit.",
+  "frozen_package_sha256": "94aafa5d32456925cab4c554b064fa94614bb4b36d75ad675646ef47efad8dd7",
+  "frozen_files_verified": 35,
+  "reevaluation_byte_matches": {
+    "common_test_metrics.csv": true,
+    "metrics.csv": true,
+    "size_contrasts.csv": true,
+    "summary.json": true
+  },
+  "source_sha256": {
+    "scripts/evaluate_abm.py": "1714f93fa766b487674f35015e63b023a5d9fd13737840669c2ddd2791682bbb",
+    "scripts/plot_abm.py": "6c673727a6e7c9864090cc1a4c0dac3c4558bd99697ada4c729df368474cd507",
+    "scripts/build_research_report.py": "db6ba380abb4392c6737dd0ef40e3f1d5606dcb570ecdac3839ec904ccda044d",
+    "scripts/build_presentation_script.py": "b96b060bcb1db95629f0aa2151a25da9f08959ed815b44bf161d9c6220bbd9e0",
+    "scripts/build_deliverables.py": "b4c836e1f630fe41ec91b2899e9743ae8e424e439e8c709a8e995b2854aed27b",
+    "scripts/record_revision.py": "d2f8e4f8d7aff2d3dcb4c82e9088dedd3da581721b178865a8ab77974ffbc6f1",
+    "tests/test_evaluation.py": "2979a9f0828a871ff0ae83bceebf5bd92ac88f78c70e4c6253450d2180f1e728"
+  },
+  "output_sha256": {
+    "deliverables/research-supplement/presentation-script.json": "36586bb8f5e197ed4326e4d986f4e3da9444fa55b45dcd68612c82ef3b21f63f",
+    "deliverables/research-supplement/sensitivity-m1-n1000.csv": "8d78197af9f011e565093659ecafbc961c3c12667f36c0273fb4ad1becbff7a0",
+    "deliverables/research-supplement/evaluation/common_test_metrics.csv": "6a89742db205231cbdaac56da0a7e3197f4e0ae2244b67a79ca40f60276300f6",
+    "deliverables/research-supplement/evaluation/metrics.csv": "74d6f2a21a00e96327c18c2ddafe0be6174b90e5716e0b1368a4daae5cacdc60",
+    "deliverables/research-supplement/evaluation/size_contrasts.csv": "2c479ac81ae423ed28b2cb12be38a1da54d097c13e9178d0670ea61d55833dde",
+    "deliverables/research-supplement/evaluation/summary.json": "3b4ba7a28833582469e680042d1fbedf465a40f8c7cd54a4f3870ce2a94d819e",
+    "deliverables/research-supplement/figures/abm-sensitivity-m0.png": "2e57142c1e7729b5c24b04aecd6ffa57f168d220203773484a47acddf3211712",
+    "deliverables/research-supplement/figures/abm-sensitivity-m1.png": "1c0d5a4a0855aab700680f22bb0d9bc67c7aff064dfb7047f7570beac69c5360",
+    "deliverables/research-supplement/figures/abm-sensitivity.png": "2e57142c1e7729b5c24b04aecd6ffa57f168d220203773484a47acddf3211712",
+    "deliverables/research-supplement/figures/abm-size.png": "9e842e951b3d3f3249298550682213e3ac11594b63151393e6dbd3191799099e",
+    "deliverables/research-supplement/figures/abm-thresholds.png": "c24d9a7660cebb74ff387790b49c1a8859324dbcaba1ec4d9714a140401a6b31",
+    "deliverables/research-supplement/figures/abm-validation.png": "44589486dd9c895bb386e7166d76988d057b10873f2edb5df83a51fb55ee1866",
+    "deliverables/research-supplement/figures/abm-variation.png": "952c2aa53f8e17b0e64bcef2ed81af013b9b361860855941a0a24f9c069a4bef",
+    "deliverables/research-supplement/figures/data-coverage.png": "d5e430308770e3645ac88651836abe428404b09290984257730f9285535fbe75",
+    "deliverables/bao-cao.docx": "5cc42086018b461eb4a35a2c0a73a1bab31243d54acfd78c6bb6a198e89dcab0",
+    "deliverables/Giai-thich-mo-hinh-ABM-va-ket-qua-DAO.docx": "f01afa69e7edd443c1d6ad2b1f672c391c0b972ed136aa5698bb12a76e6044a9",
+    "deliverables/Kich-ban-thuyet-trinh-5-phut-DAO.docx": "e7f5756310ccce330f9734e9399d6b1c575f31ebcf3e83ca0145620ac399a310",
+    "deliverables/thuyet-trinh.pptx": "dfccf4116dac6ad2f80f7cb74e7e43337cced2562343c082cb4e91f23f7d6ba0"
+  },
+  "scope": [
+    "Fixed full paired replications required; adaptive intervals are not implemented.",
+    "M1 sensitivity holds model identity fixed, including B24 where validation selected M0.",
+    "Changing the history window changes the population and activity distribution.",
+    "Monte Carlo uncertainty conditions on fitted parameters; no real-DAO causal effect or optimal size is established."
+  ]
+}

@@ -182,6 +182,7 @@ def build(package, out):
     doc.add_paragraph(f"Trung bình {model_name} từ {percent(low['mean_turnout'])}% tại N20 đến {percent(high['mean_turnout'])}% tại N1000. Chênh lệch {percent(difference['difference'])} điểm phần trăm, khoảng Monte Carlo xấp xỉ 95% [{percent(difference['mc_ci_low'])}; {percent(difference['mc_ci_high'])}]. Mức thay đổi nhỏ so với độ dao động ở N thấp.")
     doc.add_paragraph(f"SD giảm từ {percent(low['sd_turnout'])} xuống {percent(high['sd_turnout'])} điểm phần trăm, khoảng {float(low['sd_turnout'])/float(high['sd_turnout']):.1f} lần. Chênh lệch SD có khoảng Monte Carlo [{percent(sd_difference['mc_ci_low'])}; {percent(sd_difference['mc_ci_high'])}] điểm phần trăm. M0 cũng thể hiện giảm dao động, phù hợp với đối chứng giải tích.")
     picture(doc, package, 'abm-variation.png', 'Hình 3. SD giữa các lượt và trung bình với khoảng Monte Carlo có điều kiện trên hệ số fit.')
+    doc.add_page_break()
     heading(doc, '3.3 Ngưỡng và cách diễn giải', 2)
     threshold_rows = []
     for bp in (1000, 2000, 3000):
@@ -189,10 +190,19 @@ def build(package, out):
         threshold_rows.append((f'{bp//100}%', f"{float(ends[0]['quorum_probability']):.3f}", f"{float(ends[1]['quorum_probability']):.3f}"))
     table(doc, ['q', 'P đạt tại N20', 'P đạt tại N1000'], threshold_rows)
     doc.add_paragraph('Khi ngưỡng thấp hơn mức tham gia kỳ vọng, giảm dao động thường giúp vượt ngưỡng đều hơn. Khi ngưỡng cao hơn kỳ vọng, giảm dao động làm cơ hội vượt nó ít đi. Ước lượng 0 ở q30% tại N1000 có nghĩa không có lượt đạt trong 1000 lượt đã chạy, còn khoảng Wilson vẫn thể hiện bất định. Ceil(qN) cũng tạo hiệu ứng bậc thang ở N nhỏ.')
-    doc.add_page_break()
     picture(doc, package, 'abm-thresholds.png', 'Hình 4. Ba ngưỡng nghiên cứu với khoảng Wilson 95% cho xác suất ước lượng.')
+    doc.add_page_break()
     heading(doc, '3.4 Độ nhạy và phạm vi áp dụng', 2)
-    picture(doc, package, 'abm-sensitivity.png', 'Hình 5. Độ nhạy M0 theo cửa sổ, số khoảng và cách lấy hồ sơ; M1 có bảng riêng trong scenarios.csv.')
+    import pandas as pd
+    from scripts.plot_abm import draw_sensitivity
+    sensitivity_dir = out / 'research-supplement' / 'figures'
+    sensitivity_dir.mkdir(parents=True, exist_ok=True)
+    draw_sensitivity(pd.read_csv(package / 'run/scenarios.csv'), manifest['config'], sensitivity_dir)
+    doc.add_picture(str(sensitivity_dir / 'abm-sensitivity-m1.png'), width=Cm(16.7))
+    doc.add_paragraph('Hình 5. Độ nhạy M1 theo cửa sổ, số bước và cách lấy hồ sơ; dữ liệu từ lượt nghiên cứu đã khóa.', 'Caption')
+    sensitivity = [r for r in read_csv(package / 'run/scenarios.csv') if r['model'] == 'M1' and r['n'] == '1000' and r['threshold_bp'] == '3000']
+    table(doc, ['Thiết kế', 'TB M1 tại N1000', 'P đạt ngưỡng 30%'], [(r['design_id'], percent(r['mean_turnout']) + '%', f"{float(r['quorum_probability']):.3f}") for r in sensitivity])
+    doc.add_paragraph('M1 tại N1000 có trung bình 23,86% với W180, nhưng 48,72% với W90 và 54,14% với W60. Ở W90/60, xác suất đạt ngưỡng 30% tăng nhẹ theo N và đạt 1000/1000 lượt tại N1000, trái chiều cấu hình chính. Đổi W đồng thời đổi quần thể H và phân bố hoạt động; các tỷ lệ không đo cùng một quần thể. Vì vậy, khoảng 24% và chiều giảm của ngưỡng 30% chỉ thuộc cấu hình W180 chính. Bảng giữ M1 để so cùng mô hình, kể cả B24 nơi validation chọn M0.')
     doc.add_paragraph('W90 và W60 có H rỗng ở một số proposal, nên tập đánh giá nhỏ hơn. Bảng common_test_metrics.csv so sánh trên giao ID. Thay W đổi cả mẫu số, hồ sơ và tỷ lệ hoạt động, nên không diễn giải chênh lệch mức tuyệt đối như một tác động nhân quả. Khi B=24, validation chọn M0, còn các thiết kế khác chọn M1, cho thấy lựa chọn mô hình có độ nhạy với thiết kế thời gian.')
     doc.add_paragraph(f"Quy mô train chính nằm trong {n_range['min']}–{n_range['max']} địa chỉ, trung vị {n_range['median']:.0f}. N20/50/100 là ngoại suy về nhóm nhỏ, còn N250/500/1000 nằm trong khoảng quy mô quan sát. Mô hình giữ luật hành vi cố định, chưa cho N làm đổi chi phí phối hợp hoặc động cơ. Kết luận về quy mô áp dụng trong cơ chế này.")
     doc.add_paragraph('Mẫu chỉ bao phủ đề xuất được tài liệu ENS liên kết và các địa chỉ quay lại. Các loại ballot có thể khác nhau nhưng đều có sự kiện tham gia theo địa chỉ. Bài chưa dùng lựa chọn để đánh giá chất lượng quyết định, tính đại diện, tập trung quyền lực hoặc quy mô tối ưu. Dữ liệu một DAO và sáu proposal test chưa đủ để khái quát cho mọi DAO.')
@@ -204,14 +214,15 @@ def build(package, out):
     doc.add_picture(str(gas_image), width=Cm(16.7))
     doc.add_paragraph('Hình 6. Gas được vẽ lại từ anvil-current/gas.csv trong gói nghiên cứu đã kiểm checksum.', 'Caption')
     heading(doc, '4 Kết luận')
-    doc.add_paragraph(f"Trong mô hình với phân bố hoạt động và luật hành vi cố định, tăng quy mô làm giảm rõ độ dao động trong khi mức trung bình quanh {percent(high['mean_turnout'])}%. Khả năng đạt ngưỡng phụ thuộc vị trí ngưỡng so với mức kỳ vọng. Các kết luận có đối chứng M0 giải tích và 1000 lần lặp mỗi cấu hình.")
+    doc.add_paragraph('Trong cấu hình chính M1 với lịch sử 180 ngày, giữ nguyên luật hành vi và phân bố hoạt động rồi tăng N từ 20 lên 1000 làm giảm rõ độ dao động của tỷ lệ tham gia. Trung bình nằm quanh 24%; khoảng Monte Carlo của chênh lệch trung bình còn chứa 0, nên chưa có bằng chứng rõ mức trung bình thay đổi, cũng không chứng minh hai mức hoàn toàn bằng nhau. Xác suất đạt ngưỡng 20% tăng, còn ngưỡng 30% giảm do kết quả tập trung quanh mức kỳ vọng của cấu hình này.')
+    doc.add_paragraph('Hiệu ứng giảm dao động phản ánh quy mô hữu hạn trong luật đã xây dựng; với M0 có thể đối chiếu bằng công thức. Mức tuyệt đối nhạy với cửa sổ lịch sử. Mô hình chưa để N làm thay đổi động cơ, chi phí phối hợp hoặc mạng quan hệ, nên chưa xác định tác động nhân quả của quy mô lên DAO thực tế. Các khoảng mô phỏng có điều kiện trên hệ số fit, không phải khoảng dự báo đầy đủ cho một DAO ngoài đời.')
     doc.add_paragraph(f"Mô hình {model_name} được chọn trước test và có MAE thấp hơn baseline trong mẫu ENS được kiểm, nhưng M0 tốt hơn M1 trên test. Bài công khai sự khác biệt này và giới hạn do mẫu nhỏ, nhãn ngưỡng một phía, timestamp phiếu sửa và bất định hệ số. Kết quả không xác định quy mô tối ưu hay tác động nhân quả của quy mô lên một DAO thực tế.")
     doc.add_page_break()
-    heading(doc, 'Phụ lục kiểm chứng và đóng góp')
+    heading(doc, 'Phụ lục kiểm chứng')
     doc.add_paragraph('raw.zip giữ nguyên phản hồi API. proposal-review.json nối ID Snapshot với tài liệu chính thức và source-documents.zip giữ các tệp đối chiếu. processed, run, evaluation, audit, figures, replay và anvil-current chứa bảng, hệ số, seed và receipt. package.json và manifest kiểm checksum. Git giữ nguyên byte của bằng chứng để tránh lỗi CRLF/LF khi clone khác nền tảng.')
     doc.add_paragraph('Lượt Gnosis ở deliverables/research-gnosis-space-audit là thăm dò toàn bộ bản ghi đóng của space. docs/gnosis-content-audit.json lưu phân bố các nhãn tiêu đề quảng bá theo split. Lượt này được giữ để kiểm toán quyết định đổi dữ liệu, không dùng làm kết quả quản trị ENS.')
     table(doc, ['Điểm bổ sung', 'Bằng chứng'], [('Mô hình có đối chứng', 'M0 giải tích, M1 phản hồi, baseline và test thời gian'), ('Chất lượng dữ liệu', 'Quy tắc ID trong tài liệu chính thức trước fit, raw/checksum'), ('Thực nghiệm', '6 thiết kế × 2 mô hình × 6 N × 1000 lượt; 3 q từ cùng quỹ đạo'), ('Blockchain', '9 test Forge, 256 mẫu fuzz, replay và benchmark có receipt'), ('Tái lập', 'Kiểm Git blob, nguồn dữ liệu, manifest và demo offline')])
-    doc.add_paragraph('AI hỗ trợ mã và tài liệu. Rà soát phát hiện nội dung quảng bá trong mẫu đầu, lỗi checksum do đổi dòng Git và giới hạn dòng lệnh Windows. Các sửa kỹ thuật có kiểm hồi quy. Phần sinh viên tự phát hiện, sửa hoặc kiểm lại cần ghi bằng công việc thật trong nhật ký đóng góp. Drive, quyền xem và thời lượng nhóm diễn tập còn cần nhóm xác nhận.')
+    doc.add_paragraph('AI hỗ trợ mã và tài liệu. Rà soát đã phát hiện dữ liệu tiêu đề quảng bá ở mẫu đầu, lỗi checksum do đổi dòng Git và giới hạn dòng lệnh Windows. Lượt chỉnh ngày 28/11/2026 bổ sung độ nhạy M1 và chặn so sánh theo khoảng cố định với các lượt dừng sớm hoặc thiếu cặp. Gói nghiên cứu gốc không đổi; các bảng và hình bổ sung được lưu riêng trong research-supplement.')
     heading(doc, 'Tài liệu tham khảo', 2)
     for ref in ['ENS documentation, ensdomains/docs commit f3d1708ee21f84c0f075cd86351ee5a40d0f0f8f, các liên kết cụ thể trong proposal-review.json.', 'Snapshot API, https://docs.snapshot.box/tools/api, truy cập 27/11/2026.', 'Grimm và cộng sự, 2020, ODD protocol, DOI 10.18564/jasss.4259 và https://www.jasss.org/23/2/7/S7-ODD.pdf.', 'Mesa v3.3.1, https://github.com/mesa/mesa/tree/v3.3.1. DAO Ecosystem Census, https://github.com/Grasia/dao-ecosystem-census, tham khảo thu thập.', 'Slide bài giảng B2 và ảnh hướng dẫn BTL do giảng viên cung cấp.']:
         doc.add_paragraph(ref)
@@ -236,6 +247,7 @@ def build_guide(out, model, metrics, split, low, high, n_range, replay):
     heading(guide, '5 M0 và M1 giúp hiểu quy mô')
     guide.add_paragraph('M0 độc lập có điều kiện trên hồ sơ. M1 thêm tín hiệu tập thể. Giả sử mỗi người có xác suất cuối khoảng 24%, N20 dao động mạnh hơn N1000. Công thức M0 cho SD tỷ lệ gần sqrt[p(1−p)/N]. Tăng N gấp 50 thì SD giảm gần sqrt(50), khoảng 7,1 lần. M1 kiểm xem phản hồi chung làm thay đổi kết quả bao nhiêu.')
     guide.add_paragraph('Nếu ngưỡng là 20%, tập trung quanh 24% giúp đạt thường xuyên hơn. Nếu ngưỡng là 30%, tập trung dưới ngưỡng làm ít có cơ hội vượt ngưỡng hơn. Cần đọc cả trung bình, độ dao động và vị trí ngưỡng.')
+    guide.add_paragraph('Mức 24% thuộc W180. M1 tại N1000 chuyển lên 48,72% với W90 và 54,14% với W60 vì đổi cửa sổ làm đổi tập địa chỉ và đặc điểm hoạt động. Khi mức điển hình nằm trên 30%, ngưỡng 30% lại dễ đạt hơn. Vì vậy không khái quát các con số W180 cho mọi DAO hoặc mọi cách định nghĩa lịch sử.')
     heading(guide, '6 Hiểu cách chọn mô hình và đọc sai số')
     guide.add_paragraph(f"Có {split['train']} proposal train để fit, {split['validation']} validation để chọn và {split['test']} test để kiểm cuối. Validation chọn {model}. MAE test baseline là {100*float(metrics['baseline']['mae']):.2f}, M0 là {100*float(metrics['M0']['mae']):.2f}, M1 là {100*float(metrics['M1']['mae']):.2f} điểm phần trăm. M0 tốt hơn M1 trên test, nhưng ta giữ lựa chọn validation để tránh chọn lại theo kết quả đã nhìn.")
     guide.add_paragraph('MAE là độ lệch tuyệt đối trung bình theo proposal. SD đo dao động giữa lượt mô phỏng, MCSE đo độ chính xác của trung bình do số lần lặp hữu hạn. Các khoảng mô phỏng chưa bao gồm đầy đủ bất định hệ số hoặc dữ liệu. Test chỉ có sáu proposal và tất cả đều đạt các ngưỡng, nên khả năng khái quát còn hạn chế.')
