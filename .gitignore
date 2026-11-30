@@ -5,3 +5,4 @@ data/runs/
 chain/out/
 chain/cache/
 chain/broadcast/
+.chart-data-*/
