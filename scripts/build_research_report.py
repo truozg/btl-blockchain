@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from dao_abm.artifacts import verify_run, verify_package
 from docx import Document
 from docx.shared import Cm, Pt, RGBColor
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
@@ -39,6 +40,12 @@ def setup(title):
     doc.styles['Title'].font.size = Pt(23)
     doc.styles['Heading 1'].font.size = Pt(16)
     doc.styles['Heading 2'].font.size = Pt(12)
+    footer = section.footer.paragraphs[0]
+    footer.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    footer.add_run('Trang ').font.size = Pt(9)
+    page = OxmlElement('w:fldSimple')
+    page.set(qn('w:instr'), 'PAGE')
+    footer._p.append(page)
     doc.core_properties.title = title
     doc.core_properties.author = 'Nhóm bài tập lớn DAO'
     doc.add_paragraph(title, 'Title')
@@ -69,6 +76,7 @@ def table(doc, headers, rows):
     for row in t.rows:
         pr = row._tr.get_or_add_trPr()
         pr.append(OxmlElement('w:cantSplit'))
+    t.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:tblHeader'))
     doc.add_paragraph()
 
 
@@ -78,6 +86,7 @@ def heading(doc, text, level=1):
 
 def picture(doc, package, name, caption):
     doc.add_picture(str(package / 'figures' / name), width=Cm(12 if name == 'abm-validation.png' else 16.7))
+    doc.paragraphs[-1].paragraph_format.keep_with_next = True
     doc.add_paragraph(caption, 'Caption')
 
 
@@ -130,52 +139,55 @@ def build(package, out):
     replay = json.loads((package / 'replay/comparison.json').read_text())
     split = {name: len(ids) for name, ids in selected['split_ids'].items()}
     n_range = selected['train_n']
-    percent = lambda value: f'{float(value) * 100:.2f}'
+    percent = lambda value: f'{float(value) * 100:.2f}'.replace('.', ',')
     out.mkdir(parents=True, exist_ok=True)
     gas_image = package / 'figures/gas-anvil.png'
     if not gas_image.exists():
         gas_image = draw_gas(package, out)
-    doc = setup('Khảo sát ảnh hưởng của quy mô DAO bằng mô phỏng ABM')
-    doc.add_paragraph('Nghiên cứu các đề xuất ENS có ID Snapshot liên kết trong tài liệu chính thức')
+    doc = setup('Khảo sát ảnh hưởng của quy mô tổ chức phi tập trung')
+    doc.add_paragraph('Chủ đề 4 · Mô phỏng ABM trên các đề xuất ENS được tài liệu chính thức liên kết', 'Subtitle')
     doc.add_paragraph('Kỳ đích 2024–2025, lịch sử từ 2023. Lượt nghiên cứu ngày 27/11/2026.')
-    heading(doc, 'Tóm tắt')
-    doc.add_paragraph(f"Nghiên cứu dùng ABM M0/M1 để khảo sát tỷ lệ tham gia, độ dao động và khả năng đạt ngưỡng khi thay số tác nhân. Mẫu có {audit['proposal_total_history_and_target']} đề xuất lịch sử và đích được liên kết trong kho tài liệu ENS, với {audit['valid_vote_rows_history_and_target']:,} bản ghi phiếu. Có {audit['target_proposals']} đề xuất đích. Chia thời gian cho {split['train']} train, {split['validation']} validation và {split['test']} test.")
+    doc.add_paragraph('Tóm tắt').runs[0].bold = True
+    doc.add_paragraph(f"Nghiên cứu dùng ABM M0/M1 để khảo sát tỷ lệ tham gia, độ dao động và khả năng đạt ngưỡng khi thay số tác nhân. Mẫu có {audit['proposal_total_history_and_target']} đề xuất lịch sử và đích được liên kết trong kho tài liệu ENS, với {format(audit['valid_vote_rows_history_and_target'], ',').replace(',', '.')} bản ghi phiếu. Có {audit['target_proposals']} đề xuất đích. Chia thời gian cho {split['train']} train, {split['validation']} validation và {split['test']} test.")
     doc.add_paragraph(f"Validation chọn {model_name}. MAE test của {model_name} là {percent(test_metrics[model_name]['mae'])} điểm phần trăm, so với baseline {percent(test_metrics['baseline']['mae'])}. M0 có MAE test {percent(test_metrics['M0']['mae'])}. Nhóm giữ lựa chọn đã khóa trước test và công khai cả hai mô hình. Mẫu test nhỏ nên kết luận dự báo có giới hạn.")
     doc.add_paragraph(f"Ở cấu hình chính, tỷ lệ trung bình {model_name} quanh {percent(high['mean_turnout'])}%, SD giảm từ {percent(low['sd_turnout'])} xuống {percent(high['sd_turnout'])} điểm phần trăm khi N tăng 20 lên 1000. Khả năng đạt ngưỡng phụ thuộc vị trí ngưỡng so với mức tham gia kỳ vọng. Một vector ABM được phát lại trên Anvil và đối chiếu khớp với Solidity.")
-    heading(doc, '1 Giới thiệu bài toán')
+    heading(doc, '1. Mô tả giới thiệu bài toán')
     doc.add_paragraph('Bài tập hỏi khi giữ phân bố hoạt động và luật quyết định cố định, tăng số tác nhân làm thay đổi mức tham gia trung bình, độ dao động và khả năng đạt ngưỡng thế nào. Câu hỏi phụ là tỷ lệ đã tham gia ở kỳ trước có giúp dự báo tốt hơn không. Đơn vị kỹ thuật là địa chỉ ví, một người có thể có nhiều ví và một ví có thể đại diện nhiều người.')
     table(doc, ['Khái niệm', 'Cách đo'], [('Tập lịch sử H', 'Địa chỉ có phiếu ở các đề xuất đã đóng trước mốc mở S'), ('Hoạt động a(i)', 'Số đề xuất lịch sử có phiếu chia số cơ hội quan sát'), ('Tỷ lệ tham gia', 'Địa chỉ trong H có phiếu ở đề xuất đích chia |H|'), ('Ngưỡng nghiên cứu', 'ceil(qN) địa chỉ, q bằng 10%, 20%, 30%')])
     doc.add_page_break()
-    heading(doc, '2 Phương pháp sử dụng')
-    heading(doc, '2.1 Kiểm bối cảnh trước khi chọn dữ liệu', 2)
-    doc.add_paragraph('Rà soát ban đầu trên toàn bộ bản ghi đóng của gnosis.eth phát hiện 14/37 đề xuất đích có hai nhãn tiêu đề quảng bá lặp lại. Chúng xuất hiện 6 lần trong train, 2 trong validation, 6 trong phần purge và không xuất hiện trong test. Vì thành phần đề xuất khác nhau, sai số dự báo của lượt đó không thể được quy riêng cho thay đổi hành vi. Lượt Gnosis được giữ riêng làm hồ sơ thăm dò và kiểm toán.')
-    doc.add_paragraph('Mẫu chính chuyển sang ENS theo một quy tắc chốt trước fit ENS. Một đề xuất được đưa vào khi chính ID Snapshot của nó có liên kết trong kho ensdomains/docs đã ghim commit. Quy tắc áp dụng cùng lúc cho lịch sử và đề xuất đích. Bản ghi không có liên kết được giữ trong raw và loại khỏi quần thể nghiên cứu này; việc đó chưa xác định chúng là spam. Bộ source-documents.zip giữ tài liệu đối chiếu.')
-    doc.add_paragraph(f"Tổng raw có {len(review['included']) + len(review['excluded'])} đề xuất, trong đó {len(review['included'])} có liên kết và {len(review['excluded'])} chưa có liên kết trong kho tài liệu được kiểm. Kỳ đích mở rộng sang 2024–2025 và dùng 2023 làm lịch sử để có đủ mẫu thời gian. Chọn W={selected['window']} ngày trước fit vì W90 có năm H rỗng, còn W180 có đầy đủ H cho cả {audit['target_proposals']} đề xuất đích.")
-    doc.add_paragraph(f"Có {quality['total_outside_votes']}/{quality['total_reported_votes']} phiếu ở đề xuất đích nằm ngoài H, khoảng {100 * quality['total_outside_votes']/quality['total_reported_votes']:.2f}%. Mô hình phản ánh việc quay lại của nhóm từng hoạt động. Toàn bộ {audit['valid_vote_rows_history_and_target']:,} bản ghi được chọn có trạng thái sức nặng final, nhưng bài vẫn dùng số địa chỉ thay cho trọng số quản trị.")
-    picture(doc, package, 'data-coverage.png', 'Hình 1. Độ phủ và quy mô của tập lịch sử trong mẫu ENS đã đối chiếu tài liệu.')
-    doc.add_page_break()
-    heading(doc, '2.2 Tác nhân và luật quyết định', 2)
-    doc.add_paragraph('ABM khai báo từng địa chỉ, quyết định cá thể rồi tổng hợp thành kết quả tổ chức. Mỗi tác nhân có hoạt động a(i), trạng thái đã tham gia và kỳ bỏ phiếu. Đề xuất chia B=12 khoảng bằng nhau theo phần thời hạn. Khởi tạo F(0)=0 và mọi tác nhân chưa tham gia. Tất cả dùng trạng thái cuối kỳ trước, quyết định đồng thời rồi mới cập nhật F.')
+    heading(doc, '2. Phương pháp sử dụng')
+    heading(doc, '2.1 Cơ sở lý thuyết của phương pháp', 2)
+    doc.add_paragraph('Mô hình dựa trên tác nhân (Agent-Based Modeling, ABM) mô tả từng địa chỉ và suy ra kết quả tập thể từ quyết định của từng địa chỉ. Dự án dùng Python và Mesa để triển khai, đồng thời dùng ODD (Overview, Design Concepts, Details) để mô tả mục tiêu, trạng thái và quy trình cập nhật.')
     doc.add_paragraph('M0 dùng h(i,t)=sigmoid[α(t)+β₁a(i)]. M1 thêm β₂F(t−1). Sigmoid(z)=1/(1+exp(−z)). h là xác suất trong kỳ với điều kiện tác nhân chưa tham gia trước đó. Mỗi tác nhân có tối đa một sự kiện tham gia. Hệ số được fit bằng logistic hazard với log-loss có phạt L2.')
+    doc.add_paragraph('M0 cho phép đối chiếu giải tích. Nếu pᵢ là xác suất tham gia cuối kỳ của tác nhân i, phương sai của tỷ lệ với hồ sơ cố định là tổng pᵢ(1−pᵢ)/N². Khi lấy hồ sơ độc lập từ cùng phân bố, phương sai bằng p̄(1−p̄)/N, với p̄ là xác suất tham gia trung bình. Tăng N vì thế có thể giảm dao động khi hành vi giữ nguyên.')
+    heading(doc, '2.2 Điều kiện ban đầu', 2)
+    doc.add_paragraph('Mỗi tác nhân bắt đầu với hồ sơ hoạt động a(i), trạng thái chưa bỏ phiếu và kỳ bỏ phiếu chưa xác định. Tỷ lệ tham gia tích lũy ban đầu F(0)=0. Mô hình chia thời hạn thành B khoảng bằng nhau. Ở đầu mỗi khoảng, tác nhân đủ điều kiện tham gia dùng trạng thái cuối khoảng trước. Mọi phiếu mới được ghi đồng thời vào cuối khoảng và mỗi tác nhân có tối đa một sự kiện tham gia.')
+    doc.add_paragraph('Khi kiểm định một đề xuất, mô hình lấy hồ sơ hoạt động từ tập H trước giờ mở. Khi đổi N trong kịch bản, mã lấy mẫu có hoàn lại từ hồ sơ ở tập hiệu chỉnh, giữ phân bố hồ sơ và quy tắc quyết định cố định.')
+    heading(doc, '2.3 Các tham số', 2)
     table(doc, ['Tham số', 'Giá trị'], [('N', '20, 50, 100, 250, 500, 1000'), ('W', '180 ngày chính, 90 và 60 để kiểm độ nhạy'), ('B', '12 chính, 6 và 24 kiểm độ nhạy'), ('q', '10%, 20%, 30% theo số địa chỉ'), ('Lặp và seed', '1000 lượt mỗi cấu hình; seed gốc 20251125'), ('L2', '1.0, ghim trước fit')])
     coef = selected['coefficients']['M1']
     doc.add_paragraph(f"Trong M1 cấu hình chính, β₁={coef[selected['bins']]:.3f}, β₂={coef[-1]:.3f}. Các α theo kỳ được lưu đầy đủ trong manifest. Hệ số tín hiệu tập thể có ý nghĩa dự báo và có thể hấp thụ dị biệt đề xuất; chưa chứng minh ảnh hưởng xã hội có tính nhân quả. Mô hình chưa sinh lựa chọn thuận/chống và chưa mô tả học trực tuyến.")
-    heading(doc, '2.3 Timestamp và đối chứng giải tích', 2)
-    doc.add_paragraph('Snapshot có thể lưu phiếu sửa cuối cùng. Chưa tái dựng toàn bộ lần tham gia đầu tiên, nên quỹ đạo là thời điểm bản ghi phiếu còn lưu. Kết quả cuối kỳ và xác suất ngưỡng là chính; chỉ số thời gian có vai trò phụ và chưa thể hiện tốc độ tham gia đầu tiên.')
-    doc.add_paragraph('M0 có p(a)=1−tích[1−h(t,a)]. Với hồ sơ lấy độc lập từ cùng phân bố, trung bình tỷ lệ là E[p(a)], phương sai là E[p(a)]×(1−E[p(a)])/N. Với danh sách hồ sơ cố định, phương sai bằng tổng pᵢ(1−pᵢ)/N². Các công thức là mốc kiểm mô phỏng và giải thích độ dao động theo quy mô.')
     doc.add_page_break()
-    heading(doc, '2.4 Hiệu chỉnh và thiết kế kiểm định', 2)
+    heading(doc, '2.4 Nguồn dữ liệu và tiêu chí chọn mẫu', 2)
+    doc.add_paragraph('Rà soát ban đầu trên toàn bộ bản ghi đóng của gnosis.eth phát hiện 14/37 đề xuất đích có hai nhãn tiêu đề quảng bá lặp lại. Chúng xuất hiện 6 lần trong train, 2 trong validation, 6 trong phần purge và không xuất hiện trong test. Vì thành phần đề xuất khác nhau, sai số dự báo của lượt đó không thể được quy riêng cho thay đổi hành vi. Lượt Gnosis được giữ riêng làm hồ sơ thăm dò và kiểm toán.')
+    doc.add_paragraph('Mẫu chính chuyển sang ENS theo một quy tắc chốt trước fit ENS. Một đề xuất được đưa vào khi chính ID Snapshot của nó có liên kết trong kho ensdomains/docs đã ghim commit. Quy tắc áp dụng cùng lúc cho lịch sử và đề xuất đích. Bản ghi không có liên kết được giữ trong raw và loại khỏi quần thể nghiên cứu này; việc đó chưa xác định chúng là spam. Bộ source-documents.zip giữ tài liệu đối chiếu.')
+    doc.add_paragraph(f"Tổng raw có {len(review['included']) + len(review['excluded'])} đề xuất, trong đó {len(review['included'])} có liên kết và {len(review['excluded'])} chưa có liên kết trong kho tài liệu được kiểm. Kỳ đích mở rộng sang 2024–2025 và dùng 2023 làm lịch sử để có đủ mẫu thời gian. Chọn W={selected['window']} ngày trước fit vì W90 có năm H rỗng, còn W180 có đầy đủ H cho cả {audit['target_proposals']} đề xuất đích.")
+    doc.add_paragraph(f"Có {quality['total_outside_votes']}/{quality['total_reported_votes']} phiếu ở đề xuất đích nằm ngoài H, khoảng {100 * quality['total_outside_votes']/quality['total_reported_votes']:.2f}%. Mô hình phản ánh việc quay lại của nhóm từng hoạt động. Toàn bộ {format(audit['valid_vote_rows_history_and_target'], ',').replace(',', '.')} bản ghi được chọn có trạng thái sức nặng final, nhưng bài vẫn dùng số địa chỉ thay cho trọng số quản trị.")
+    picture(doc, package, 'data-coverage.png', 'Hình 1. Độ phủ và quy mô của tập lịch sử trong mẫu ENS đã đối chiếu tài liệu.')
+    heading(doc, '2.5 Hiệu chỉnh và thiết kế kiểm định', 2)
+    doc.add_paragraph('Snapshot có thể lưu phiếu sửa cuối cùng. Nghiên cứu dùng thời điểm bản ghi phiếu còn lưu. Tỷ lệ cuối kỳ và xác suất đạt ngưỡng là chỉ số chính. Chỉ số thời gian có vai trò phụ vì dữ liệu chưa cho biết đầy đủ thời điểm tham gia lần đầu.')
     doc.add_paragraph(f"Mốc chia gần 60/20/20 được xác định trước khi purge, giữ các đề xuất mở cùng lúc trong một phần. Loại nhãn chưa kết thúc tại mốc chia. Cấu hình chính có {split['train']}/{split['validation']}/{split['test']} đề xuất. Các cửa sổ khác dùng cùng mốc, ghi riêng các H rỗng. So sánh trực tiếp độ nhạy dự báo trên giao ID hợp lệ.")
-    doc.add_paragraph('Chọn M0/M1 bằng MAE tỷ lệ cuối kỳ trên validation, sau đó Brier ngưỡng 20%, hòa chọn M0. Baseline dự báo tỷ lệ trung bình của proposal train. MAE được tính theo proposal, tránh coi hàng nghìn dòng địa chỉ là hàng nghìn trường hợp kiểm định độc lập.')
+    doc.add_paragraph('Chọn M0/M1 bằng MAE tỷ lệ cuối kỳ trên validation, sau đó Brier ngưỡng 20%, hòa chọn M0. Dự báo đối chứng (baseline) dùng tỷ lệ trung bình của tập hiệu chỉnh. MAE là sai số tuyệt đối trung bình trên các đề xuất. Brier là trung bình bình phương chênh lệch giữa xác suất đạt ngưỡng và kết quả đạt hay dưới ngưỡng.')
     doc.add_paragraph('Lấy hồ sơ từ các cặp địa chỉ–đề xuất train và giữ phân bố cố định khi đổi N. Cách này cho proposal đông địa chỉ nhiều trọng số hơn. Kiểm bổ sung lấy mẫu cân bằng proposal cho thấy kết luận nhạy với lựa chọn nào. SD giữa lượt, phân vị mô phỏng, MCSE và khoảng Wilson được ghi riêng. Chênh lệch SD có sai số Monte Carlo ước lượng từ các cặp lượt ghép seed.')
-    heading(doc, '3 Kết quả và thảo luận')
+    doc.add_page_break()
+    heading(doc, '3. Kết quả và thảo luận')
     heading(doc, '3.1 Kiểm định độc lập theo thời gian', 2)
     table(doc, ['Phương pháp', 'MAE validation điểm %', 'MAE test điểm %', 'MAE quỹ đạo test điểm %'], [(name, percent(validation_metrics[name]['mae']), percent(test_metrics[name]['mae']), percent(test_metrics[name]['path_mae']) if test_metrics[name]['path_mae'] else 'Không áp dụng') for name in ('baseline', 'M0', 'M1')])
     doc.add_paragraph(f"Validation chọn {model_name}. Trên test, M0 có MAE thấp hơn M1; lựa chọn chính vẫn giữ theo validation để tránh chọn lại bằng test. Cả hai có MAE thấp hơn baseline trong mẫu này. Sáu đề xuất test cùng đạt cả ba ngưỡng, nên Brier thấp ở ngưỡng dễ đạt chưa kiểm tra được khả năng nhận diện trường hợp không đạt.")
     doc.add_paragraph('Sai số của từng proposal được lưu trong run/test.csv, còn baseline.csv chứa dự báo đối chứng tương ứng. Mẫu test chỉ có sáu đề xuất và có thời điểm mở trùng nhau; khoảng Monte Carlo của mô phỏng chưa bao gồm đầy đủ bất định dữ liệu hoặc hệ số. Báo cáo không dùng bootstrap trên mẫu nhỏ này.')
     picture(doc, package, 'abm-validation.png', 'Hình 2. Dự báo cuối kỳ và tỷ lệ quan sát trên test. Đường chéo biểu diễn dự báo bằng quan sát.')
     doc.add_page_break()
-    heading(doc, '3.2 Ảnh hưởng của quy mô')
+    heading(doc, '3.2 Ảnh hưởng của quy mô', 2)
     table(doc, ['N', f'TB {model_name} %', 'SD điểm %', 'P đạt q20%'], [(r['n'], percent(r['mean_turnout']), percent(r['sd_turnout']), f"{float(r['quorum_probability']):.3f}") for r in main])
     difference = contrasts['turnout']
     sd_difference = contrasts['turnout_sd']
@@ -190,6 +202,7 @@ def build(package, out):
         threshold_rows.append((f'{bp//100}%', f"{float(ends[0]['quorum_probability']):.3f}", f"{float(ends[1]['quorum_probability']):.3f}"))
     table(doc, ['q', 'P đạt tại N20', 'P đạt tại N1000'], threshold_rows)
     doc.add_paragraph('Khi ngưỡng thấp hơn mức tham gia kỳ vọng, giảm dao động thường giúp vượt ngưỡng đều hơn. Khi ngưỡng cao hơn kỳ vọng, giảm dao động làm cơ hội vượt nó ít đi. Ước lượng 0 ở q30% tại N1000 có nghĩa không có lượt đạt trong 1000 lượt đã chạy, còn khoảng Wilson vẫn thể hiện bất định. Ceil(qN) cũng tạo hiệu ứng bậc thang ở N nhỏ.')
+    doc.add_paragraph(f"Ở ngưỡng 20%, thời gian giới hạn trung bình tăng từ {percent(low['restricted_mean_time_fraction'])}% lên {percent(high['restricted_mean_time_fraction'])}% thời hạn khi N tăng từ 20 lên 1.000. Chỉ số tính ở cuối kỳ đầu tiên đạt ngưỡng và gán hết thời hạn cho lượt chưa đạt. Trong mô phỏng này, tỷ lệ đạt ngưỡng cao hơn có thể đi cùng thời điểm đạt trung bình muộn hơn. Kết quả dùng thời điểm phiếu Snapshot còn lưu.")
     picture(doc, package, 'abm-thresholds.png', 'Hình 4. Ba ngưỡng nghiên cứu với khoảng Wilson 95% cho xác suất ước lượng.')
     doc.add_page_break()
     heading(doc, '3.4 Độ nhạy và phạm vi áp dụng', 2)
@@ -207,18 +220,18 @@ def build(package, out):
     doc.add_paragraph(f"Quy mô train chính nằm trong {n_range['min']}–{n_range['max']} địa chỉ, trung vị {n_range['median']:.0f}. N20/50/100 là ngoại suy về nhóm nhỏ, còn N250/500/1000 nằm trong khoảng quy mô quan sát. Mô hình giữ luật hành vi cố định, chưa cho N làm đổi chi phí phối hợp hoặc động cơ. Kết luận về quy mô áp dụng trong cơ chế này.")
     doc.add_paragraph('Mẫu chỉ bao phủ đề xuất được tài liệu ENS liên kết và các địa chỉ quay lại. Các loại ballot có thể khác nhau nhưng đều có sự kiện tham gia theo địa chỉ. Bài chưa dùng lựa chọn để đánh giá chất lượng quyết định, tính đại diện, tập trung quyền lực hoặc quy mô tối ưu. Dữ liệu một DAO và sáu proposal test chưa đủ để khái quát cho mọi DAO.')
     doc.add_page_break()
-    heading(doc, '3.5 Thực thi Blockchain')
+    heading(doc, '3.5 Thực thi Blockchain', 2)
     result = replay['python_result']
     doc.add_paragraph(f"Một lượt {model_name} N={replay['n']} có {replay['vote_count']} tác nhân tham gia. Python và Solidity cùng ghi yes={result[0]}, no={result[1]}, quorum={bool(result[2])}, passed={bool(result[3])}, finalized={bool(result[4])}. Ngưỡng 20% cần 4 phiếu. Yes/no được gán bằng kịch bản riêng vì ABM chỉ sinh việc tham gia. Các receipt nối về checksum manifest nguồn.")
     doc.add_paragraph('Benchmark local đã chạy lại trên Windows cho 12 kịch bản, có 701 receipt thành công. Compiler Solidity 0.8.30 được đối chiếu SHA-256 chính thức, Anvil/Foundry 1.5.1 và hardfork Prague. Gas triển khai tăng từ 931.858 tại N20 lên 23.597.515 tại N1000 do constructor ghi từng thành viên. Hàm vote dùng mapping và bộ đếm. Gas mỗi phiếu còn phụ thuộc trạng thái lưu trữ và lựa chọn phiếu.')
     doc.add_picture(str(gas_image), width=Cm(16.7))
     doc.add_paragraph('Hình 6. Gas được vẽ lại từ anvil-current/gas.csv trong gói nghiên cứu đã kiểm checksum.', 'Caption')
-    heading(doc, '4 Kết luận')
+    heading(doc, '4. Kết luận')
     doc.add_paragraph('Trong cấu hình chính M1 với lịch sử 180 ngày, giữ nguyên luật hành vi và phân bố hoạt động rồi tăng N từ 20 lên 1000 làm giảm rõ độ dao động của tỷ lệ tham gia. Trung bình nằm quanh 24%; khoảng Monte Carlo của chênh lệch trung bình còn chứa 0, nên chưa có bằng chứng rõ mức trung bình thay đổi, cũng không chứng minh hai mức hoàn toàn bằng nhau. Xác suất đạt ngưỡng 20% tăng, còn ngưỡng 30% giảm do kết quả tập trung quanh mức kỳ vọng của cấu hình này.')
     doc.add_paragraph('Hiệu ứng giảm dao động phản ánh quy mô hữu hạn trong luật đã xây dựng; với M0 có thể đối chiếu bằng công thức. Mức tuyệt đối nhạy với cửa sổ lịch sử. Mô hình chưa để N làm thay đổi động cơ, chi phí phối hợp hoặc mạng quan hệ, nên chưa xác định tác động nhân quả của quy mô lên DAO thực tế. Các khoảng mô phỏng có điều kiện trên hệ số fit, không phải khoảng dự báo đầy đủ cho một DAO ngoài đời.')
     doc.add_paragraph(f"Mô hình {model_name} được chọn trước test và có MAE thấp hơn baseline trong mẫu ENS được kiểm, nhưng M0 tốt hơn M1 trên test. Bài công khai sự khác biệt này và giới hạn do mẫu nhỏ, nhãn ngưỡng một phía, timestamp phiếu sửa và bất định hệ số. Kết quả không xác định quy mô tối ưu hay tác động nhân quả của quy mô lên một DAO thực tế.")
     doc.add_page_break()
-    heading(doc, 'Phụ lục kiểm chứng')
+    heading(doc, 'Phụ lục kiểm chứng', 2)
     doc.add_paragraph('raw.zip giữ nguyên phản hồi API. proposal-review.json nối ID Snapshot với tài liệu chính thức và source-documents.zip giữ các tệp đối chiếu. processed, run, evaluation, audit, figures, replay và anvil-current chứa bảng, hệ số, seed và receipt. package.json và manifest kiểm checksum. Git giữ nguyên byte của bằng chứng để tránh lỗi CRLF/LF khi clone khác nền tảng.')
     doc.add_paragraph('Lượt Gnosis ở deliverables/research-gnosis-space-audit là thăm dò toàn bộ bản ghi đóng của space. docs/gnosis-content-audit.json lưu phân bố các nhãn tiêu đề quảng bá theo split. Lượt này được giữ để kiểm toán quyết định đổi dữ liệu, không dùng làm kết quả quản trị ENS.')
     table(doc, ['Điểm bổ sung', 'Bằng chứng'], [('Mô hình có đối chứng', 'M0 giải tích, M1 phản hồi, baseline và test thời gian'), ('Chất lượng dữ liệu', 'Quy tắc ID trong tài liệu chính thức trước fit, raw/checksum'), ('Thực nghiệm', '6 thiết kế × 2 mô hình × 6 N × 1000 lượt; 3 q từ cùng quỹ đạo'), ('Blockchain', '9 test Forge, 256 mẫu fuzz, replay và benchmark có receipt'), ('Tái lập', 'Kiểm Git blob, nguồn dữ liệu, manifest và demo offline')])
